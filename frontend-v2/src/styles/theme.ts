@@ -25,6 +25,7 @@ export type ThemeColors = {
 };
 
 export type AppTheme = {
+  isDark: boolean;
   colors: ThemeColors;
   measurements: {
     footerHeight: number;
@@ -41,6 +42,7 @@ export type AppTheme = {
 };
 
 export const lightTheme: AppTheme = {
+  isDark: false,
   colors: {
     scale_0: "#000",
     scale_1: "#212121",
@@ -96,6 +98,7 @@ export const lightTheme: AppTheme = {
 
 export const darkTheme: AppTheme = {
   ...lightTheme,
+  isDark: true,
   colors: {
     ...lightTheme.colors,
     scale_6: "#000",

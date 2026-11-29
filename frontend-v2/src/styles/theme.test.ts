@@ -15,6 +15,11 @@ describe("theme", () => {
     expect(darkTheme.colors.scale_6).toBe("#000");
   });
 
+  it("flags isDark for light vs dark themes", () => {
+    expect(lightTheme.isDark).toBe(false);
+    expect(darkTheme.isDark).toBe(true);
+  });
+
   it("resolves baseMonoMixin color from the active theme", () => {
     const lightCss = lightTheme.text.baseMonoMixin({ theme: lightTheme });
     const darkCss = darkTheme.text.baseMonoMixin({ theme: darkTheme });
