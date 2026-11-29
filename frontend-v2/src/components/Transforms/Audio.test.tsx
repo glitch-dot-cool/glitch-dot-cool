@@ -1,13 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
 
-import Audio from "./Audio";
+import { Audio } from "./Audio";
 
 describe("Audio", () => {
   it("renders an audio element with controls and no download", () => {
-    const { container } = render(
-      <Audio src="https://example.com/track.mp3" />,
-    );
+    const { container } = render(<Audio src="https://example.com/track.mp3" />);
     const audio = container.querySelector("audio");
 
     expect(audio).toBeInTheDocument();

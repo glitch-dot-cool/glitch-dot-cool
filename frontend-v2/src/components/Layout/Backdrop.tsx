@@ -7,11 +7,9 @@ export type BackdropProps = {
   closeDrawer: () => void;
 };
 
-const Backdrop = ({ visible, closeDrawer }: BackdropProps) => {
+export const Backdrop = ({ visible, closeDrawer }: BackdropProps) => {
   return <StyledBackdrop $visible={visible} onClick={closeDrawer} />;
 };
-
-export default Backdrop;
 
 const StyledBackdrop = styled.div<{ $visible: boolean }>`
   position: fixed;

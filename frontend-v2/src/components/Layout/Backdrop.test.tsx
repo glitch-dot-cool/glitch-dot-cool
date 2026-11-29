@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-import Backdrop from "./Backdrop";
+import { Backdrop } from "./Backdrop";
 
 describe("Backdrop", () => {
   it("renders a fixed overlay", () => {
@@ -25,9 +25,7 @@ describe("Backdrop", () => {
   });
 
   it("is visible and interactive when visible is true", () => {
-    const { container } = render(
-      <Backdrop visible closeDrawer={vi.fn()} />,
-    );
+    const { container } = render(<Backdrop visible closeDrawer={vi.fn()} />);
     const backdrop = container.firstElementChild as HTMLElement;
 
     expect(backdrop).toHaveStyle({ opacity: "0.7", pointerEvents: "all" });
