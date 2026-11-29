@@ -1,4 +1,20 @@
-import { keyframes } from "styled-components";
+import { css, keyframes } from "styled-components";
+
+import { lightTheme } from "@/styles/theme";
+
+const chromaticAbberationAnimation = keyframes`
+    0% {
+      text-shadow: 1px 0px 1px ${lightTheme.colors.valid}, -1px 0px 1px ${lightTheme.colors.invalid};
+    }
+
+    100% {
+      text-shadow: -1px 0px 2px ${lightTheme.colors.valid}, 1px 0px 2px ${lightTheme.colors.invalid};
+    }
+`;
+
+export const chromaticAbberation = css`
+  animation: ${chromaticAbberationAnimation} 3s linear alternate infinite;
+`;
 
 export const flicker = keyframes`
     0% { opacity: 1; }
