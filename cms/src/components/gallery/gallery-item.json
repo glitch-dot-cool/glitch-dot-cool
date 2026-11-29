@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_gallery_gallery_items",
+  "info": {
+    "displayName": "Gallery Item",
+    "icon": "picture",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "item": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images", "files", "videos"]
+    },
+    "link": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    }
+  }
+}
