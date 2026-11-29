@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { AppThemeProvider } from "@/lib/AppThemeProvider";
 import StyledComponentsRegistry from "@/lib/StyledComponentsRegistry";
 import "./globals.css";
 
@@ -22,7 +23,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
-        <StyledComponentsRegistry>{children}</StyledComponentsRegistry>
+        <StyledComponentsRegistry>
+          <AppThemeProvider>{children}</AppThemeProvider>
+        </StyledComponentsRegistry>
       </body>
     </html>
   );
