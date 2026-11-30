@@ -1,0 +1,38 @@
+import { describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { ThemeProvider } from "styled-components";
+
+import { lightTheme } from "@/styles/theme";
+
+import { ListItem } from "./ListItem";
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/",
+}));
+
+const post = {
+  title: "Recent Note",
+  type: "blog" as const,
+  authors: [{ author_name: "Alex" }],
+};
+
+describe("ListItem", () => {
+  it("renders a PostRowCard with category list sizing styles", () => {
+    const { container } = render(
+      <ThemeProvider theme={lightTheme}>
+        <ListItem post={post} />
+      </ThemeProvider>,
+    );
+
+    expect(
+      screen.getByRole("heading", { name: "Recent Note" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /Recent Note/i }),
+    ).toHaveAttribute("href", "/alex/recent-note");
+
+    const card = container.querySelector("a > div");
+    expect(card).toBeTruthy();
+    expect(getComputedStyle(card!).padding).toBe("1.5rem");
+  });
+});
