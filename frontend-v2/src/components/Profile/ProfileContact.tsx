@@ -32,6 +32,6 @@ const Icon = styled(FontAwesomeIcon)`
 
 const ContactField = styled.p`
   white-space: nowrap;
-  font-family: "Roboto Mono", monospace;
+  font-family: var(--font-roboto-mono), monospace;
   font-size: 1.4rem;
 `;

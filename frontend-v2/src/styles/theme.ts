@@ -88,7 +88,7 @@ export const lightTheme: AppTheme = {
   },
   text: {
     baseMonoMixin: ({ theme }) => `
-      font-family: "Roboto Mono", monospace;
+      font-family: var(--font-roboto-mono), monospace;
       font-weight: 400;
       letter-spacing: -0.5px;
       color: ${theme.colors.scale_2};

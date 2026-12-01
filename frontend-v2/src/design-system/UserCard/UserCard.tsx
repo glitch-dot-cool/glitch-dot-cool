@@ -133,7 +133,7 @@ const Tooltip = styled.span<{ $isVisible: boolean; $index?: number }>`
   margin-top: 8px;
   background-color: black;
   color: white;
-  font-family: "Roboto-Mono", monospace;
+  font-family: var(--font-roboto-mono), monospace;
   font-weight: 100;
   font-size: 1.3rem;
   z-index: 2;

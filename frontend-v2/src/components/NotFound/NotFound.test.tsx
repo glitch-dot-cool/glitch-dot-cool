@@ -11,10 +11,6 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/missing",
 }));
 
-vi.mock("@/hooks/useDeviceHeight", () => ({
-  useDeviceHeight: () => 800,
-}));
-
 describe("NotFound", () => {
   it("renders the glitch 404 copy and go-back control", () => {
     render(
@@ -31,9 +27,7 @@ describe("NotFound", () => {
     expect(
       screen.getByText(/but what does it mean to exist, anyway/i),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Go Back" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Go Back" })).toBeInTheDocument();
   });
 
   it("calls history.back when Go Back is clicked", async () => {

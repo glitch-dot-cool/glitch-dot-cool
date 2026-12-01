@@ -65,10 +65,6 @@ export const Head = ({
     document.documentElement.lang = lang;
     document.title = fullTitle;
 
-    upsertLink("stylesheet", {
-      href: "https://fonts.googleapis.com/css?family=Roboto:400,700|Roboto+Mono&display=swap",
-    });
-
     upsertMeta('meta[name="description"]', {
       name: "description",
       content: metaDescription,

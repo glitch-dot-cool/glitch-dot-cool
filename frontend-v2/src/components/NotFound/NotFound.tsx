@@ -6,11 +6,8 @@ import { Head } from "@/components/Layout";
 import { noise1, noise2, flicker } from "@/design-system/Animations/animations";
 import { Button } from "@/design-system/Button/Button";
 import { Flex } from "@/design-system/Flex/Flex";
-import { useDeviceHeight } from "@/hooks/useDeviceHeight";
 
 export const NotFound = () => {
-  const deviceHeight = useDeviceHeight() / 2 - 200;
-
   const goBack = () => {
     if (typeof window !== "undefined") {
       window.history.back();
@@ -20,12 +17,7 @@ export const NotFound = () => {
   return (
     <>
       <Head title="404" />
-      <Container
-        direction="column"
-        justify="center"
-        align="center"
-        $deviceHeight={deviceHeight}
-      >
+      <Container direction="column" justify="center" align="center">
         <Glitchy data-text="Sorry - this page doesn't -----.">
           Sorry - this page doesn&apos;t exist.
         </Glitchy>
@@ -37,9 +29,9 @@ export const NotFound = () => {
   );
 };
 
-const Container = styled(Flex)<{ $deviceHeight: number }>`
-  height: ${({ $deviceHeight }) => $deviceHeight}px;
-  margin-top: ${({ $deviceHeight }) => $deviceHeight}px;
+const Container = styled(Flex)`
+  height: calc(50vh - 200px);
+  margin-top: calc(50vh - 200px);
   text-align: center;
 `;
 

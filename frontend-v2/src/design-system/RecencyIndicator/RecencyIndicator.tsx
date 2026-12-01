@@ -45,7 +45,7 @@ const ToolTip = styled.span<{ $isVisible: boolean }>`
   z-index: 1000;
   display: ${({ $isVisible }) => ($isVisible ? "inline" : "none")};
   font-size: 10px;
-  font-family: "Roboto Mono", monospace;
+  font-family: var(--font-roboto-mono), monospace;
   color: ${({ theme }) => theme.colors.scale_0};
   background-color: ${({ theme }) => theme.colors.scale_6};
 `;

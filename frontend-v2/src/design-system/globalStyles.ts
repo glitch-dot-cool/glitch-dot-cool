@@ -11,7 +11,7 @@ export const GlobalStyles = createGlobalStyle`
         margin: 0;
         padding: 0;
         box-sizing: border-box;
-        font-family: "Roboto", sans-serif;
+        font-family: var(--font-roboto), sans-serif;
     }
 
     html {
@@ -46,7 +46,7 @@ export const GlobalStyles = createGlobalStyle`
         font-weight: 400;
         opacity: 0.8;
         margin: -3rem 0 3rem 0;
-        font-family: Roboto Mono, monospace;
+        font-family: var(--font-roboto-mono), monospace;
     }
 
     p,
@@ -78,7 +78,7 @@ export const GlobalStyles = createGlobalStyle`
 
     code {
       span {
-        font-family: "Roboto Mono", monospace;
+        font-family: var(--font-roboto-mono), monospace;
         font-size: 1.3rem; 
         line-height: 1.4;
       }

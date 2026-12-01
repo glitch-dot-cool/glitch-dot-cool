@@ -15,10 +15,7 @@ export const Filter = ({ setFilterTerm, path }: FilterProps) => {
     <FormWrapper>
       <Form>
         <Label htmlFor="filter">filter: </Label>
-        <Input
-          id="filter"
-          onChange={(e) => setFilterTerm(e.target.value)}
-        />
+        <Input id="filter" onChange={(e) => setFilterTerm(e.target.value)} />
       </Form>
       <Link to={path}>
         <Button>view all {path.substring(1, path.length)}</Button>
@@ -39,7 +36,7 @@ const FormWrapper = styled.div`
 const Form = styled.form`
   flex-grow: 1;
   margin-right: 2rem;
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-roboto), sans-serif;
 `;
 
 const Label = styled.label`

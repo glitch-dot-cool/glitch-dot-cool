@@ -50,7 +50,7 @@ const Authors = styled.div`
 `;
 
 const Date = styled.h5<{ $noAuthors: boolean }>`
-  font-family: "Roboto Mono", monospace;
+  font-family: var(--font-roboto-mono), monospace;
   font-weight: 400;
   letter-spacing: -0.5px;
   color: ${(props) => props.theme.colors.scale_2};

@@ -36,7 +36,7 @@ const Icon = styled(FontAwesomeIcon)`
 `;
 
 const StyledLink = styled(ExternalLink)`
-  font-family: "Roboto Mono", monospace;
+  font-family: var(--font-roboto-mono), monospace;
   font-size: 13px;
   padding: 0.25rem;
 
