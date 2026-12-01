@@ -1,3 +1,6 @@
+import { POST_TYPE } from "@/lib/postType";
+import { slugify } from "@/utils/slugify";
+
 import { shouldUseFixtures, type CmsEnv } from "../config";
 import { cmsFetch } from "../fetch";
 import { fixturePosts, toSummary } from "../fixtures";
@@ -46,7 +49,7 @@ function mapPostDoc(doc: StrapiPostDoc, env?: CmsEnv): PostDetail {
       id,
       title,
       slug: doc.slug ?? "",
-      type: doc.type ?? "blog",
+      type: doc.type ?? POST_TYPE.blog,
       published_date: doc.published_date ?? "",
       skip_frontpage: doc.skip_frontpage,
       authors: (doc.authors ?? []).map((a) => mapAuthorRef(a, env)),
@@ -156,4 +159,31 @@ export async function getPostById(
   });
 
   return response.data ? mapPostDoc(response.data, env) : null;
+}
+
+export async function getPostByPathSlug(
+  pathSlug: string,
+  env: CmsEnv = process.env,
+): Promise<PostDetail | null> {
+  const bySlug = await getPostBySlug(pathSlug, env);
+  if (bySlug) {
+    return bySlug;
+  }
+
+  if (shouldUseFixtures(env)) {
+    const post = fixturePosts.find((p) => slugify(p.title) === pathSlug);
+    return post
+      ? parseCms(
+          PostDetailSchema,
+          post,
+          `getPostByPathSlug fixtures:${pathSlug}`,
+        )
+      : null;
+  }
+
+  const listed = await listPosts({ env });
+  const match = listed.find(
+    (p) => p.slug === pathSlug || slugify(p.title) === pathSlug,
+  );
+  return match ? getPostById(match.id, env) : null;
 }

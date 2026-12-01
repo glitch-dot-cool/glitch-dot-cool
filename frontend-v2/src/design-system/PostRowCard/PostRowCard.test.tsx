@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ThemeProvider } from "styled-components";
 
+import { POST_TYPE } from "@/lib/postType";
 import { lightTheme } from "@/styles/theme";
 
 import { PostRowCard, type PostRowCardPost } from "./PostRowCard";
@@ -20,7 +21,7 @@ const author = {
 
 const blogPost: PostRowCardPost = {
   title: "Hello World",
-  type: "blog",
+  type: POST_TYPE.blog,
   authors: [author],
 };
 
@@ -85,7 +86,7 @@ describe("PostRowCard", () => {
   it("builds project, release, and community URLs", () => {
     const { rerender } = renderCard({
       title: "Neon",
-      type: "project",
+      type: POST_TYPE.project,
       authors: [author],
     });
     expect(screen.getByRole("link", { name: /Neon/i })).toHaveAttribute(
@@ -96,7 +97,11 @@ describe("PostRowCard", () => {
     rerender(
       <ThemeProvider theme={lightTheme}>
         <PostRowCard
-          post={{ title: "Pack", type: "release", authors: [author] }}
+          post={{
+            title: "Pack",
+            type: POST_TYPE.release,
+            authors: [author],
+          }}
         />
       </ThemeProvider>,
     );
@@ -108,7 +113,11 @@ describe("PostRowCard", () => {
     rerender(
       <ThemeProvider theme={lightTheme}>
         <PostRowCard
-          post={{ title: "Hang", type: "community", authors: [author] }}
+          post={{
+            title: "Hang",
+            type: POST_TYPE.community,
+            authors: [author],
+          }}
         />
       </ThemeProvider>,
     );

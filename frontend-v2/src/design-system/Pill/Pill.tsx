@@ -2,12 +2,10 @@
 
 import styled from "styled-components";
 
-export const PILL_TYPES = ["project", "blog", "release"] as const;
-
-export type PillType = (typeof PILL_TYPES)[number];
+import type { PostType } from "@/lib/postType";
 
 export type PillProps = {
-  type: PillType;
+  type: PostType;
 };
 
 export const Pill = ({ type }: PillProps) => {

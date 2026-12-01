@@ -7,7 +7,7 @@ import { faExternalLinkAlt as linkIcon } from "@fortawesome/free-solid-svg-icons
 import { ExternalLink } from "@/design-system/ExternalLink/ExternalLink";
 
 export type ProfileLink = {
-  id: number;
+  id: string | number;
   title: string;
   url: string;
 };

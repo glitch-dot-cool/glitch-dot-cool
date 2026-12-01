@@ -7,13 +7,12 @@ import { Flex } from "@/design-system/Flex/Flex";
 import { Link } from "@/design-system/Link/Link";
 import { UserCard, type UserCardUser } from "@/design-system/UserCard/UserCard";
 import type { ImageAsset } from "@/lib/cms";
+import { POST_TYPE, type PostType } from "@/lib/postType";
 import { slugify } from "@/utils/slugify";
-
-export type PostRowCardPostType = "project" | "blog" | "release" | "community";
 
 export type PostRowCardPost = {
   title: string;
-  type: PostRowCardPostType;
+  type: PostType;
   authors: UserCardUser[];
   thumbnail?: ImageAsset | null;
 };
@@ -26,18 +25,18 @@ export type PostRowCardProps = {
 const setUrl = (post: PostRowCardPost, name?: string): string => {
   const author = name || post.authors[0]?.author_name;
   switch (post.type) {
-    case "project":
+    case POST_TYPE.project:
       return `/projects/${slugify(post.title)}`;
-    case "blog":
+    case POST_TYPE.blog:
       return `/${slugify(author)}/${slugify(post.title)}`;
-    case "release":
+    case POST_TYPE.release:
       return `/releases/${slugify(post.title)}`;
-    case "community":
+    case POST_TYPE.community:
       return `/community/${slugify(post.title)}`;
     default: {
       const _exhaustive: never = post.type;
       throw new Error(
-        `Invalid post type, must be one of: project, blog, release, community (got ${_exhaustive})`,
+        `Invalid post type, must be one of: ${Object.values(POST_TYPE).join(", ")} (got ${_exhaustive})`,
       );
     }
   }

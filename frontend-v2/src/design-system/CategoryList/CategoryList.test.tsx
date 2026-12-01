@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ThemeProvider } from "styled-components";
 
+import { POST_TYPE } from "@/lib/postType";
 import { lightTheme } from "@/styles/theme";
 
 import { CategoryList, type CategoryListPost } from "./CategoryList";
@@ -14,13 +15,13 @@ const posts: CategoryListPost[] = [
   {
     id: "post-1",
     title: "First Post",
-    type: "blog",
+    type: POST_TYPE.blog,
     authors: [{ author_name: "zorg" }],
   },
   {
     id: "post-2",
     title: "Second Post",
-    type: "community",
+    type: POST_TYPE.community,
     authors: [{ author_name: "borg" }],
   },
 ];

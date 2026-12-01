@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ThemeProvider } from "styled-components";
 
+import { POST_TYPE } from "@/lib/postType";
 import { lightTheme } from "@/styles/theme";
 
 import { PostCard, type PostCardPost, type PostCardProps } from "./PostCard";
@@ -21,7 +22,7 @@ const author = {
 function makePost(overrides: Partial<PostCardPost> = {}): PostCardPost {
   return {
     title: "Hello World",
-    type: "blog",
+    type: POST_TYPE.blog,
     authors: [author],
     thumbnail: {
       src: "https://example.com/thumb.jpg",
@@ -54,7 +55,9 @@ describe("PostCard", () => {
   it("links to project and release paths from post.type", () => {
     const { rerender } = render(
       <ThemeProvider theme={lightTheme}>
-        <PostCard post={makePost({ type: "project", title: "My Project" })} />
+        <PostCard
+          post={makePost({ type: POST_TYPE.project, title: "My Project" })}
+        />
       </ThemeProvider>,
     );
 
@@ -65,7 +68,9 @@ describe("PostCard", () => {
 
     rerender(
       <ThemeProvider theme={lightTheme}>
-        <PostCard post={makePost({ type: "release", title: "v1 Drop" })} />
+        <PostCard
+          post={makePost({ type: POST_TYPE.release, title: "v1 Drop" })}
+        />
       </ThemeProvider>,
     );
 
@@ -77,7 +82,7 @@ describe("PostCard", () => {
 
   it("links to community paths", () => {
     renderPostCard({
-      post: makePost({ type: "community", title: "Meetup Notes" }),
+      post: makePost({ type: POST_TYPE.community, title: "Meetup Notes" }),
     });
 
     expect(
@@ -113,8 +118,8 @@ describe("PostCard", () => {
 
   it("accepts projects-page props (type, padding, zoom, shrink)", () => {
     const { container } = renderPostCard({
-      post: makePost({ type: "project", title: "Grid Item" }),
-      type: "project",
+      post: makePost({ type: POST_TYPE.project, title: "Grid Item" }),
+      type: POST_TYPE.project,
       padding: "0",
       zoom: false,
       shrink: false,

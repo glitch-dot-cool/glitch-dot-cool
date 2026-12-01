@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import styled from "styled-components";
 
 import { Link } from "@/design-system/Link/Link";
@@ -8,7 +9,12 @@ import { lightTheme } from "@/styles/theme";
 import { FooterLinks } from "./FooterIcons";
 
 export const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  // Defer Date so Cache Components can prerender without a blocking time read.
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   return (
     <StyledFooter>
@@ -34,7 +40,9 @@ export const Footer = () => {
         </Link>
       </Nav>
       <FooterLinks />
-      <CopyrightFooter>© {currentYear} glitch.cool</CopyrightFooter>
+      <CopyrightFooter>
+        © {currentYear == null ? "" : `${currentYear} `}glitch.cool
+      </CopyrightFooter>
     </StyledFooter>
   );
 };

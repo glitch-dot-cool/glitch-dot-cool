@@ -13,15 +13,23 @@ export { CmsValidationError, parseCms } from "./parse";
 export {
   getAuthorById,
   getAuthorByName,
+  getAuthorBySlug,
+  listAuthorDetails,
   listAuthors,
 } from "./resources/authors";
 export {
   getPostById,
+  getPostByPathSlug,
   getPostBySlug,
   listPosts,
   type ListPostsOptions,
 } from "./resources/posts";
-export { getTagById, getTagByName, listTags } from "./resources/tags";
+export {
+  getTagById,
+  getTagByName,
+  getTagBySlug,
+  listTags,
+} from "./resources/tags";
 export {
   AuthorDetailSchema,
   AuthorSummaryListSchema,
@@ -49,3 +57,4 @@ export {
   type StrapiSingleResponse,
   type TagDetail,
 } from "./schemas";
+export { POST_TYPE, POST_TYPE_VALUES } from "@/lib/postType";

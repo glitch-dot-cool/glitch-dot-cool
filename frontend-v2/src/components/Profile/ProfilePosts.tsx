@@ -5,16 +5,17 @@ import styled from "styled-components";
 import { Gallery, type GalleryEntry } from "@/components/Gallery/Gallery";
 import { Flex } from "@/design-system/Flex/Flex";
 import { Link } from "@/design-system/Link/Link";
-import { Pill, type PillType } from "@/design-system/Pill/Pill";
+import { Pill } from "@/design-system/Pill/Pill";
+import { POST_TYPE, type PostType } from "@/lib/postType";
 import { setUrl } from "@/utils/setUrl";
 import { slugify } from "@/utils/slugify";
 
 import { ProfileNav } from "./ProfileNav";
 
 export type ProfilePost = {
-  id: number;
+  id: string | number;
   title: string;
-  type: PillType;
+  type: PostType;
   published_date: string;
   slug?: string;
 };
@@ -51,7 +52,7 @@ export const ProfilePosts = ({
 
       {path.includes("posts") &&
         posts
-          .filter((post) => post.type !== "release")
+          .filter((post) => post.type !== POST_TYPE.release)
           .map((post) => (
             <Link to={setUrl(post, name)} key={post.id}>
               <Post>
@@ -66,7 +67,7 @@ export const ProfilePosts = ({
 
       {path.includes("releases") &&
         posts
-          .filter((post) => post.type === "release")
+          .filter((post) => post.type === POST_TYPE.release)
           .map((post) => (
             <Link to={`/releases/${slugify(post.title)}`} key={post.id}>
               <Post>

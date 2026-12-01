@@ -7,6 +7,7 @@ import { Flex } from "@/design-system/Flex/Flex";
 import { Link } from "@/design-system/Link/Link";
 import { UserCard, type UserCardUser } from "@/design-system/UserCard/UserCard";
 import type { ImageAsset } from "@/lib/cms";
+import { POST_TYPE } from "@/lib/postType";
 import { slugify } from "@/utils/slugify";
 
 export type ReleaseCardAuthor = UserCardUser & {
@@ -21,7 +22,7 @@ export type ReleaseCardPost = {
 
 export type ReleaseCardProps = {
   post: ReleaseCardPost;
-  type: "release";
+  type: typeof POST_TYPE.release;
   zoom?: boolean;
 };
 

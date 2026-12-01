@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import styled from "styled-components";
 
 import { GlobalStyles } from "@/design-system/globalStyles";
@@ -16,6 +17,8 @@ export type LayoutProps = {
 };
 
 export const Layout = ({ children, page }: LayoutProps) => {
+  const pathname = usePathname();
+  const layoutPage = page ?? (pathname === "/" ? "home" : undefined);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   const toggleDrawer = () => {
@@ -29,11 +32,11 @@ export const Layout = ({ children, page }: LayoutProps) => {
   return (
     <Background>
       <GlobalStyles />
-      <Wrapper $page={page}>
+      <Wrapper $page={layoutPage}>
         <Header
           toggleDrawer={toggleDrawer}
           visible={isDrawerOpen}
-          page={page}
+          page={layoutPage}
         />
         <Drawer visible={isDrawerOpen} />
         <Backdrop visible={isDrawerOpen} closeDrawer={closeDrawer} />

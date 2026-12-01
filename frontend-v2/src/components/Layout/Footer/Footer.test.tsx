@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { ThemeProvider } from "styled-components";
 
 import { lightTheme } from "@/styles/theme";
@@ -71,6 +71,11 @@ describe("Footer", () => {
           "https://glitchdotcool.bandcamp.com/",
       }),
     ).toBeInTheDocument();
+
+    act(() => {
+      vi.runAllTimers();
+    });
+
     expect(screen.getByText("© 2026 glitch.cool")).toBeInTheDocument();
   });
 });

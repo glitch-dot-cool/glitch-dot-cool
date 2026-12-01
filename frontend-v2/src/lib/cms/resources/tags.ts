@@ -1,3 +1,6 @@
+import { POST_TYPE } from "@/lib/postType";
+import { slugify } from "@/utils/slugify";
+
 import { shouldUseFixtures, type CmsEnv } from "../config";
 import { cmsFetch } from "../fetch";
 import { fixtureTags } from "../fixtures";
@@ -27,7 +30,7 @@ function mapPostRef(
       id: String(post.documentId ?? post.id ?? ""),
       title: post.title ?? "",
       slug: post.slug ?? "",
-      type: post.type ?? "blog",
+      type: post.type ?? POST_TYPE.blog,
       published_date: post.published_date ?? "",
       authors: [],
       thumbnail: null,
@@ -118,4 +121,20 @@ export async function getTagById(
   });
 
   return response.data ? mapTagDoc(response.data) : null;
+}
+
+export async function getTagBySlug(
+  slug: string,
+  env: CmsEnv = process.env,
+): Promise<TagDetail | null> {
+  if (shouldUseFixtures(env)) {
+    const tag = fixtureTags.find((t) => slugify(t.tag) === slug);
+    return tag
+      ? parseCms(TagDetailSchema, tag, `getTagBySlug fixtures:${slug}`)
+      : null;
+  }
+
+  const tags = await listTags(env);
+  const match = tags.find((t) => slugify(t.tag) === slug);
+  return match ? getTagById(match.id, env) : null;
 }

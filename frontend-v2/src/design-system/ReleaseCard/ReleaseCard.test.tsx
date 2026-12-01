@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ThemeProvider } from "styled-components";
 
+import { POST_TYPE } from "@/lib/postType";
 import { lightTheme } from "@/styles/theme";
 
 import { ReleaseCard, type ReleaseCardPost } from "./ReleaseCard";
@@ -32,7 +33,7 @@ describe("ReleaseCard", () => {
   it("links to the slugified release URL and shows title plus authors", () => {
     const { container } = render(
       <ThemeProvider theme={lightTheme}>
-        <ReleaseCard post={post} type="release" zoom={false} />
+        <ReleaseCard post={post} type={POST_TYPE.release} zoom={false} />
       </ThemeProvider>,
     );
 
@@ -59,7 +60,7 @@ describe("ReleaseCard", () => {
 
     render(
       <ThemeProvider theme={lightTheme}>
-        <ReleaseCard post={multiAuthorPost} type="release" />
+        <ReleaseCard post={multiAuthorPost} type={POST_TYPE.release} />
       </ThemeProvider>,
     );
 

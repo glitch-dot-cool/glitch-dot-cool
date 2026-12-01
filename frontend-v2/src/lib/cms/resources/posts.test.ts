@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { POST_TYPE } from "@/lib/postType";
+
 import { CmsValidationError } from "../parse";
 import { getPostBySlug, listPosts } from "./posts";
 
@@ -13,7 +15,7 @@ describe("listPosts (fixtures)", () => {
   });
 
   it("filters by type", async () => {
-    const projects = await listPosts({ type: "project", env: {} });
+    const projects = await listPosts({ type: POST_TYPE.project, env: {} });
     expect(projects.length).toBe(1);
     expect(projects[0]?.slug).toBe("signal-garden");
   });
@@ -28,7 +30,7 @@ describe("getPostBySlug (fixtures)", () => {
   it("returns a detail post with body and links", async () => {
     const post = await getPostBySlug("broken-clock-ep", {});
     expect(post).not.toBeNull();
-    expect(post?.type).toBe("release");
+    expect(post?.type).toBe(POST_TYPE.release);
     expect(post?.body).toContain("Fixture");
     expect(post?.links[0]?.title).toBe("bandcamp");
     expect(post?.thumbnail?.src).toMatch(/broken-clock/);
@@ -49,7 +51,7 @@ describe("listPosts (live path)", () => {
             documentId: "live-1",
             title: "Live Post",
             slug: "live-post",
-            type: "blog",
+            type: POST_TYPE.blog,
             published_date: "2025-01-01T00:00:00.000Z",
             authors: [{ documentId: "a1", author_name: "zorg", avatar: null }],
             thumbnail: {

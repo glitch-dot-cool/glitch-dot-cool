@@ -7,20 +7,19 @@ import { Flex } from "@/design-system/Flex/Flex";
 import { Link } from "@/design-system/Link/Link";
 import { UserCard, type UserCardUser } from "@/design-system/UserCard/UserCard";
 import type { ImageAsset } from "@/lib/cms";
+import { POST_TYPE, type PostType } from "@/lib/postType";
 import { slugify } from "@/utils/slugify";
-
-export type PostCardType = "blog" | "project" | "release" | "community";
 
 export type PostCardPost = {
   title: string;
-  type: PostCardType;
+  type: PostType;
   authors?: UserCardUser[] | null;
   thumbnail: ImageAsset;
 };
 
 export type PostCardProps = {
   post: PostCardPost;
-  type?: PostCardType;
+  type?: PostType;
   padding?: string;
   zoom?: boolean;
   shrink?: boolean;
@@ -29,17 +28,18 @@ export type PostCardProps = {
 function setUrl(post: PostCardPost): string {
   const author = post.authors?.[0]?.author_name;
   switch (post.type) {
-    case "project":
+    case POST_TYPE.project:
       return `/projects/${slugify(post.title)}`;
-    case "blog":
+    case POST_TYPE.blog:
       return `/${slugify(author ?? "")}/${slugify(post.title)}`;
-    case "release":
+    case POST_TYPE.release:
       return `/releases/${slugify(post.title)}`;
-    case "community":
+    case POST_TYPE.community:
       return `/community/${slugify(post.title)}`;
     default: {
+      const _exhaustive: never = post.type;
       throw new Error(
-        `Invalid post type ${post.type}, must be one of: project, blog, release, community`,
+        `Invalid post type ${_exhaustive}, must be one of: ${Object.values(POST_TYPE).join(", ")}`,
       );
     }
   }
@@ -47,7 +47,7 @@ function setUrl(post: PostCardPost): string {
 
 export const PostCard = ({
   post,
-  type = "blog",
+  type = POST_TYPE.blog,
   padding,
   zoom = true,
   shrink = true,
@@ -124,7 +124,7 @@ const CardLink = styled(Link)<{ $zoom: boolean; $shrink: boolean }>`
   }
 `;
 
-const TextContainer = styled.div<{ $type: PostCardType }>`
+const TextContainer = styled.div<{ $type: PostType }>`
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -133,14 +133,14 @@ const TextContainer = styled.div<{ $type: PostCardType }>`
   transition: 0.25s ease-out transform;
   will-change: transform;
   background-color: ${({ theme, $type }) =>
-    $type === "project"
+    $type === POST_TYPE.project
       ? theme.colors.project_card_overlay
       : theme.colors.card_overlay};
 
   h2,
   p {
     background-color: ${({ $type, theme }) =>
-      $type === "project" ? theme.colors.scale_6 : null};
+      $type === POST_TYPE.project ? theme.colors.scale_6 : null};
   }
 
   @media only screen and (max-width: ${(props) =>

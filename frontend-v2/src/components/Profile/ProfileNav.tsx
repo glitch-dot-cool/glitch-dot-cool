@@ -3,12 +3,12 @@
 import styled from "styled-components";
 
 import { Link } from "@/design-system/Link/Link";
-import type { PillType } from "@/design-system/Pill/Pill";
+import { POST_TYPE, type PostType } from "@/lib/postType";
 import { lightTheme } from "@/styles/theme";
 import { slugify } from "@/utils/slugify";
 
 export type ProfileNavPost = {
-  type: PillType | string;
+  type: PostType;
 };
 
 export type ProfileNavProps = {
@@ -30,7 +30,7 @@ export const ProfileNav = ({ name, gallery, posts }: ProfileNavProps) => {
         <h1>posts</h1>
       </Link>
 
-      {posts.some((post) => post.type === "release") ? (
+      {posts.some((post) => post.type === POST_TYPE.release) ? (
         <Link to={`${base}/releases`} activeStyle={lightTheme.activeNavStyles}>
           <h1>releases</h1>
         </Link>

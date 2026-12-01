@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { ThemeProvider } from "styled-components";
 
 import type { GalleryEntry } from "@/components/Gallery/Gallery";
+import { POST_TYPE } from "@/lib/postType";
 import { lightTheme } from "@/styles/theme";
 
 import { ProfilePosts, type ProfilePost } from "./ProfilePosts";
@@ -15,19 +16,19 @@ const posts: ProfilePost[] = [
   {
     id: 1,
     title: "Neon Grid",
-    type: "blog",
+    type: POST_TYPE.blog,
     published_date: "January 01, 2024",
   },
   {
     id: 2,
     title: "Borg Signal",
-    type: "release",
+    type: POST_TYPE.release,
     published_date: "February 02, 2024",
   },
   {
     id: 3,
     title: "Static Bloom",
-    type: "project",
+    type: POST_TYPE.project,
     published_date: "March 03, 2024",
   },
 ];

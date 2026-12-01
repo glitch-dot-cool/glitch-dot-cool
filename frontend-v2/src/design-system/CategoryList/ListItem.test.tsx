@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ThemeProvider } from "styled-components";
 
+import { POST_TYPE } from "@/lib/postType";
 import { lightTheme } from "@/styles/theme";
 
 import { ListItem } from "./ListItem";
@@ -12,7 +13,7 @@ vi.mock("next/navigation", () => ({
 
 const post = {
   title: "Recent Note",
-  type: "blog" as const,
+  type: POST_TYPE.blog,
   authors: [{ author_name: "zorg" }],
 };
 

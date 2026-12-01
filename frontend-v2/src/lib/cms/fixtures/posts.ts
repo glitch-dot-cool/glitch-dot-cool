@@ -1,3 +1,7 @@
+import * as v from "valibot";
+
+import { POST_TYPE } from "@/lib/postType";
+
 import { parseCms } from "../parse";
 import {
   PostDetailSchema,
@@ -5,7 +9,6 @@ import {
   type PostDetail,
   type PostSummary,
 } from "../schemas";
-import * as v from "valibot";
 
 const zorgAvatar = {
   src: "/fixtures/avatars/zorg.png",
@@ -26,7 +29,7 @@ const rawFixturePosts = [
     id: "post-blog-1",
     title: "Noise Floor Notes",
     slug: "noise-floor-notes",
-    type: "blog",
+    type: POST_TYPE.blog,
     published_date: "2024-06-01T12:00:00.000Z",
     skip_frontpage: false,
     authors: [{ id: "author-zorg", author_name: "zorg", avatar: zorgAvatar }],
@@ -45,7 +48,7 @@ const rawFixturePosts = [
     id: "post-project-1",
     title: "Signal Garden",
     slug: "signal-garden",
-    type: "project",
+    type: POST_TYPE.project,
     published_date: "2024-05-15T12:00:00.000Z",
     skip_frontpage: false,
     authors: [{ id: "author-borg", author_name: "borg", avatar: borgAvatar }],
@@ -73,7 +76,7 @@ const rawFixturePosts = [
     id: "post-release-1",
     title: "Broken Clock EP",
     slug: "broken-clock-ep",
-    type: "release",
+    type: POST_TYPE.release,
     published_date: "2024-04-20T12:00:00.000Z",
     skip_frontpage: false,
     authors: [
@@ -101,7 +104,7 @@ const rawFixturePosts = [
     id: "post-community-1",
     title: "Open Call: Patch Notes",
     slug: "open-call-patch-notes",
-    type: "community",
+    type: POST_TYPE.community,
     published_date: "2024-03-10T12:00:00.000Z",
     skip_frontpage: false,
     authors: [{ id: "author-borg", author_name: "borg", avatar: borgAvatar }],

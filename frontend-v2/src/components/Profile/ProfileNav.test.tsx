@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ThemeProvider } from "styled-components";
 
+import { POST_TYPE } from "@/lib/postType";
 import { lightTheme } from "@/styles/theme";
 
 import { ProfileNav, type ProfileNavPost } from "./ProfileNav";
@@ -11,13 +12,13 @@ vi.mock("next/navigation", () => ({
 }));
 
 const postsWithRelease: ProfileNavPost[] = [
-  { type: "blog" },
-  { type: "release" },
+  { type: POST_TYPE.blog },
+  { type: POST_TYPE.release },
 ];
 
 const postsWithoutRelease: ProfileNavPost[] = [
-  { type: "blog" },
-  { type: "project" },
+  { type: POST_TYPE.blog },
+  { type: POST_TYPE.project },
 ];
 
 function renderNav({

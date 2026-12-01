@@ -1,3 +1,8 @@
+import * as v from "valibot";
+
+import { POST_TYPE } from "@/lib/postType";
+import { slugify } from "@/utils/slugify";
+
 import { shouldUseFixtures, type CmsEnv } from "../config";
 import { cmsFetch } from "../fetch";
 import { fixtureAuthors } from "../fixtures";
@@ -17,6 +22,9 @@ import {
   type StrapiAuthorDoc,
 } from "../schemas";
 
+const AUTHOR_POPULATE =
+  "populate[avatar]=true&populate[link]=true&populate[posts]=true&populate[gallery][populate]=item";
+
 function mapPostRef(
   post: NonNullable<StrapiAuthorDoc["posts"]>[number],
 ): PostSummary {
@@ -26,7 +34,7 @@ function mapPostRef(
       id: String(post.documentId ?? post.id ?? ""),
       title: post.title ?? "",
       slug: post.slug ?? "",
-      type: post.type ?? "blog",
+      type: post.type ?? POST_TYPE.blog,
       published_date: post.published_date ?? "",
       authors: [],
       thumbnail: null,
@@ -92,7 +100,7 @@ export async function listAuthors(
   }
 
   const response = await cmsFetch({
-    path: `/api/authors?populate[avatar]=true&populate[link]=true&populate[posts]=true&populate[gallery][populate]=item`,
+    path: `/api/authors?${AUTHOR_POPULATE}`,
     schema: StrapiAuthorListResponseSchema,
     env,
   });
@@ -106,6 +114,34 @@ export async function listAuthors(
     };
   });
   return parseCms(AuthorSummaryListSchema, summaries, "listAuthors live");
+}
+
+export async function listAuthorDetails(
+  env: CmsEnv = process.env,
+): Promise<AuthorDetail[]> {
+  if (shouldUseFixtures(env)) {
+    return parseCms(
+      v.array(AuthorDetailSchema),
+      fixtureAuthors,
+      "listAuthorDetails fixtures",
+    );
+  }
+
+  const response = await cmsFetch({
+    path: `/api/authors?${AUTHOR_POPULATE}`,
+    schema: StrapiAuthorListResponseSchema,
+    env,
+  });
+
+  return response.data.map((doc) => mapAuthorDoc(doc, env));
+}
+
+export async function getAuthorBySlug(
+  slug: string,
+  env: CmsEnv = process.env,
+): Promise<AuthorDetail | null> {
+  const authors = await listAuthorDetails(env);
+  return authors.find((a) => slugify(a.author_name) === slug) ?? null;
 }
 
 export async function getAuthorByName(
@@ -126,7 +162,7 @@ export async function getAuthorByName(
   }
 
   const response = await cmsFetch({
-    path: `/api/authors?populate[avatar]=true&populate[link]=true&populate[posts]=true&populate[gallery][populate]=item`,
+    path: `/api/authors?${AUTHOR_POPULATE}`,
     schema: StrapiAuthorListResponseSchema,
     query: {
       "filters[author_name][$eq]": authorName,
@@ -151,7 +187,7 @@ export async function getAuthorById(
   }
 
   const response = await cmsFetch({
-    path: `/api/authors/${encodeURIComponent(id)}?populate[avatar]=true&populate[link]=true&populate[posts]=true&populate[gallery][populate]=item`,
+    path: `/api/authors/${encodeURIComponent(id)}?${AUTHOR_POPULATE}`,
     schema: StrapiAuthorSingleResponseSchema,
     env,
   });

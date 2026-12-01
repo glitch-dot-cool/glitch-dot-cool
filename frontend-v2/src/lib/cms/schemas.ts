@@ -1,5 +1,9 @@
 import * as v from "valibot";
 
+import { POST_TYPE_VALUES, type PostType } from "@/lib/postType";
+
+export type { PostType };
+
 export const ImageAssetSchema = v.object({
   src: v.string(),
   alt: v.string(),
@@ -8,13 +12,7 @@ export const ImageAssetSchema = v.object({
 });
 export type ImageAsset = v.InferOutput<typeof ImageAssetSchema>;
 
-export const PostTypeSchema = v.picklist([
-  "blog",
-  "project",
-  "release",
-  "community",
-]);
-export type PostType = v.InferOutput<typeof PostTypeSchema>;
+export const PostTypeSchema = v.picklist(POST_TYPE_VALUES);
 
 export const CmsLinkSchema = v.object({
   id: v.string(),

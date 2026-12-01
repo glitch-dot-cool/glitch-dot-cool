@@ -35,6 +35,18 @@ const rawFixtureAuthors = [
           height: 800,
         },
       },
+      {
+        id: "gallery-zorg-2",
+        title: "Neon Grid",
+        description: "Second fixture gallery item",
+        link: null,
+        image: {
+          src: "/fixtures/gallery/neon-grid.jpg",
+          alt: "Neon Grid",
+          width: 1200,
+          height: 800,
+        },
+      },
     ],
   },
   {
@@ -63,6 +75,18 @@ const rawFixtureAuthors = [
         image: {
           src: "/fixtures/gallery/neon-debris.jpg",
           alt: "Neon Debris",
+          width: 1200,
+          height: 800,
+        },
+      },
+      {
+        id: "gallery-borg-2",
+        title: "Borg Signal",
+        description: "Second borg gallery fixture",
+        link: "https://example.com/borg-signal",
+        image: {
+          src: "/fixtures/gallery/borg-signal.jpg",
+          alt: "Borg Signal",
           width: 1200,
           height: 800,
         },
