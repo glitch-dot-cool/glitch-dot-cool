@@ -19,10 +19,10 @@ function renderContact(props: {
 
 describe("ProfileContact", () => {
   it("renders location and email when provided", () => {
-    renderContact({ location: "Brooklyn, NY", email: "alex@example.com" });
+    renderContact({ location: "Brooklyn, NY", email: "zorg@example.com" });
 
     expect(screen.getByText("Brooklyn, NY")).toBeInTheDocument();
-    expect(screen.getByText("alex@example.com")).toBeInTheDocument();
+    expect(screen.getByText("zorg@example.com")).toBeInTheDocument();
   });
 
   it("renders Font Awesome icons only when values are present", () => {

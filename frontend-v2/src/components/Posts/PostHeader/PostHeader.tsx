@@ -5,7 +5,7 @@ import styled from "styled-components";
 import { UserCard, type UserCardUser } from "@/design-system/UserCard/UserCard";
 
 export type PostHeaderAuthor = UserCardUser & {
-  id: string | number;
+  id: string;
 };
 
 export type PostHeaderProps = {

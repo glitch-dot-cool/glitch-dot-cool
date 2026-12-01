@@ -3,10 +3,10 @@
 import { memo } from "react";
 import styled, { useTheme } from "styled-components";
 
-import type { AvatarImage } from "@/design-system/Avatar/Avatar";
 import { Flex } from "@/design-system/Flex/Flex";
 import { Link } from "@/design-system/Link/Link";
 import { UserCard, type UserCardUser } from "@/design-system/UserCard/UserCard";
+import type { ImageAsset } from "@/lib/cms";
 import { slugify } from "@/utils/slugify";
 
 export type PostRowCardPostType = "project" | "blog" | "release" | "community";
@@ -15,13 +15,7 @@ export type PostRowCardPost = {
   title: string;
   type: PostRowCardPostType;
   authors: UserCardUser[];
-  thumbnail?: {
-    localFile?: {
-      childImageSharp?: {
-        fluid?: AvatarImage | null;
-      };
-    };
-  } | null;
+  thumbnail?: ImageAsset | null;
 };
 
 export type PostRowCardProps = {
@@ -58,7 +52,7 @@ export const PostRowCard = memo(function PostRowCard({
   const theme = useTheme();
   const postSlug = setUrl(post, post.authors[0]?.author_name);
   const size = post.authors.length > 2 ? "micro" : "small";
-  const thumbnail = post.thumbnail?.localFile?.childImageSharp?.fluid;
+  const thumbnail = post.thumbnail;
 
   return (
     <Link to={postSlug}>
@@ -67,9 +61,9 @@ export const PostRowCard = memo(function PostRowCard({
           {thumbnail?.src ? (
             <Img
               src={thumbnail.src}
-              srcSet={thumbnail.srcSet}
-              sizes={thumbnail.sizes}
-              alt=""
+              alt={thumbnail.alt}
+              width={thumbnail.width}
+              height={thumbnail.height}
             />
           ) : (
             <PlaceholderImage

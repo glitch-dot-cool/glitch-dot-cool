@@ -3,21 +3,16 @@
 import { useState, type MouseEventHandler } from "react";
 import styled from "styled-components";
 
-import { Avatar, type AvatarImage } from "@/design-system/Avatar/Avatar";
+import { Avatar } from "@/design-system/Avatar/Avatar";
 import { Flex } from "@/design-system/Flex/Flex";
 import { Link } from "@/design-system/Link/Link";
 import { RecencyIndicator } from "@/design-system/RecencyIndicator/RecencyIndicator";
+import type { ImageAsset } from "@/lib/cms";
 import { slugify } from "@/utils/slugify";
 
 export type UserCardUser = {
   author_name: string;
-  avatar?: Array<{
-    localFile?: {
-      childImageSharp?: {
-        fluid?: AvatarImage | null;
-      };
-    };
-  }> | null;
+  avatar?: ImageAsset | null;
 };
 
 export type UserCardProps = {
@@ -37,7 +32,6 @@ export const UserCard = ({
   recency,
   lastPosted,
 }: UserCardProps) => {
-  const imgData = avatar?.[0]?.localFile?.childImageSharp?.fluid ?? null;
   const [isTooltipVisible, setIsTooltipVisible] = useState(false);
 
   if (size === "micro") {
@@ -52,7 +46,7 @@ export const UserCard = ({
         <Tooltip $isVisible={isTooltipVisible} $index={index}>
           {name}
         </Tooltip>
-        <MicroAvatar image={imgData} size="small" index={index} />
+        <MicroAvatar image={avatar} size="small" index={index} />
       </MicroCard>
     );
   }
@@ -65,7 +59,7 @@ export const UserCard = ({
         style={{ width: "100%", background: "transparent" }}
       >
         <Flex align="center">
-          <CardAvatar image={imgData} size={size} />
+          <CardAvatar image={avatar} size={size} />
           <Name>{name}</Name>
         </Flex>
         {recency && lastPosted ? (

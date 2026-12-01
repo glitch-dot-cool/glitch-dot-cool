@@ -3,25 +3,12 @@
 import styled from "styled-components";
 
 import { Link } from "@/design-system/Link/Link";
+import type { ImageAsset } from "@/lib/cms";
 import { slugify } from "@/utils/slugify";
-
-export type GalleryItemFluid = {
-  src: string;
-  srcSet?: string;
-  sizes?: string;
-  aspectRatio?: number;
-  base64?: string;
-};
 
 export type GalleryItemData = {
   title: string;
-  item: {
-    localFile: {
-      childImageSharp: {
-        fluid: GalleryItemFluid;
-      };
-    };
-  };
+  image: ImageAsset;
 };
 
 export type GalleryItemProps = {
@@ -30,16 +17,14 @@ export type GalleryItemProps = {
 };
 
 export const GalleryItem = ({ img, author }: GalleryItemProps) => {
-  const fluid = img.item.localFile.childImageSharp.fluid;
-
   return (
     <Link to={`/${slugify(author)}/gallery/${slugify(img.title)}`}>
       <ThumbnailContainer>
         <GalleryThumbnail
-          src={fluid.src}
-          srcSet={fluid.srcSet}
-          sizes={fluid.sizes}
-          alt={img.title}
+          src={img.image.src}
+          alt={img.image.alt || img.title}
+          width={img.image.width}
+          height={img.image.height}
         />
       </ThumbnailContainer>
     </Link>

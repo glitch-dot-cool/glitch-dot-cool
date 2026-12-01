@@ -21,7 +21,7 @@ function renderInfo(
   return render(
     <ThemeProvider theme={lightTheme}>
       <ProfileInfo
-        name={props.name ?? "Alex G"}
+        name={props.name ?? "zorg"}
         links={props.links ?? links}
         avatar={props.avatar}
         email={props.email}
@@ -33,35 +33,35 @@ function renderInfo(
 
 describe("ProfileInfo", () => {
   it("renders required name and links to slugified posts path", () => {
-    renderInfo({ name: "Alex G" });
+    renderInfo({ name: "zorg" });
 
-    expect(screen.getByRole("heading", { name: "Alex G" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "zorg" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "" })).toHaveAttribute(
       "href",
-      "/alex-g/posts",
+      "/zorg/posts",
     );
   });
 
   it("renders avatar image when provided", () => {
     const { container } = renderInfo({
-      avatar: { src: "https://example.com/alex.jpg" },
+      avatar: { src: "https://example.com/zorg.jpg", alt: "zorg" },
     });
 
     expect(container.querySelector("img")).toHaveAttribute(
       "src",
-      "https://example.com/alex.jpg",
+      "https://example.com/zorg.jpg",
     );
   });
 
   it("renders contact fields and external links", () => {
     renderInfo({
-      location: "Brooklyn, NY",
-      email: "alex@example.com",
+      location: "Null Island",
+      email: "zorg@example.com",
       links,
     });
 
-    expect(screen.getByText("Brooklyn, NY")).toBeInTheDocument();
-    expect(screen.getByText("alex@example.com")).toBeInTheDocument();
+    expect(screen.getByText("Null Island")).toBeInTheDocument();
+    expect(screen.getByText("zorg@example.com")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /bandcamp/i })).toHaveAttribute(
       "href",
       "https://bandcamp.com/artist",

@@ -11,16 +11,11 @@ vi.mock("next/navigation", () => ({
 }));
 
 const author = {
-  author_name: "Alex",
-  avatar: [
-    {
-      localFile: {
-        childImageSharp: {
-          fluid: { src: "https://example.com/alex.jpg" },
-        },
-      },
-    },
-  ],
+  author_name: "zorg",
+  avatar: {
+    src: "https://example.com/zorg.jpg",
+    alt: "zorg",
+  },
 };
 
 function makePost(overrides: Partial<PostCardPost> = {}): PostCardPost {
@@ -29,11 +24,8 @@ function makePost(overrides: Partial<PostCardPost> = {}): PostCardPost {
     type: "blog",
     authors: [author],
     thumbnail: {
-      localFile: {
-        childImageSharp: {
-          fluid: { src: "https://example.com/thumb.jpg" },
-        },
-      },
+      src: "https://example.com/thumb.jpg",
+      alt: "Hello World",
     },
     ...overrides,
   };
@@ -54,7 +46,7 @@ describe("PostCard", () => {
 
     expect(
       screen.getByRole("link", { name: /Hello World/i }),
-    ).toHaveAttribute("href", "/alex/hello-world");
+    ).toHaveAttribute("href", "/zorg/hello-world");
     expect(screen.getByRole("heading", { name: "Hello World" })).toBeInTheDocument();
     expect(screen.getByText("by")).toBeInTheDocument();
   });
@@ -98,10 +90,10 @@ describe("PostCard", () => {
 
     const authorLink = screen
       .getAllByRole("link")
-      .find((link) => link.getAttribute("href") === "/alex");
+      .find((link) => link.getAttribute("href") === "/zorg");
 
     expect(authorLink).toBeDefined();
-    expect(screen.getByRole("heading", { level: 2, name: "Alex" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "zorg" })).toBeInTheDocument();
   });
 
   it("uses micro avatars when more than two authors", () => {
@@ -109,14 +101,14 @@ describe("PostCard", () => {
       post: makePost({
         authors: [
           author,
-          { author_name: "Bea" },
-          { author_name: "Cam" },
+          { author_name: "borg" },
+          { author_name: "blorg" },
         ],
       }),
     });
 
-    expect(screen.getByText("Bea")).toBeInTheDocument();
-    expect(screen.getByText("Cam")).toBeInTheDocument();
+    expect(screen.getByText("borg")).toBeInTheDocument();
+    expect(screen.getByText("blorg")).toBeInTheDocument();
   });
 
   it("accepts projects-page props (type, padding, zoom, shrink)", () => {

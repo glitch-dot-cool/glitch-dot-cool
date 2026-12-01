@@ -4,23 +4,12 @@ import { useEffect, useState } from "react";
 import styled from "styled-components";
 
 import { flicker } from "@/design-system/Animations/animations";
+import type { ImageAsset } from "@/lib/cms";
 
 import { HoverLink, type HoverLinkCoords } from "./HoverLink";
 
-export type AboutImageFluid = {
-  src: string;
-  srcSet?: string;
-  sizes?: string;
-  aspectRatio?: number;
-  base64?: string;
-};
-
-export type AboutImage = {
-  fluid: AboutImageFluid;
-};
-
 export type AboutProps = {
-  images: readonly [AboutImage, AboutImage, AboutImage, AboutImage];
+  images: readonly [ImageAsset, ImageAsset, ImageAsset, ImageAsset];
 };
 
 // Smooths out the initial jerkiness caused by mouse coords being
@@ -100,17 +89,17 @@ export const About = ({ images }: AboutProps) => {
         </HoverLink>
 
         <Img
-          src={images[0].fluid.src}
-          srcSet={images[0].fluid.srcSet}
-          sizes={images[0].fluid.sizes}
-          alt=""
+          src={images[0].src}
+          alt={images[0].alt}
+          width={images[0].width}
+          height={images[0].height}
           style={{ transform: `translateZ(${coords.x / 20}px)` }}
         />
         <Img
-          src={images[1].fluid.src}
-          srcSet={images[1].fluid.srcSet}
-          sizes={images[1].fluid.sizes}
-          alt=""
+          src={images[1].src}
+          alt={images[1].alt}
+          width={images[1].width}
+          height={images[1].height}
           style={{ transform: `translateZ(${coords.x / 20}px)` }}
         />
         <HoverLink coords={coords} sectionID="publishing">
@@ -126,17 +115,17 @@ export const About = ({ images }: AboutProps) => {
           </p>
         </HoverLink>
         <Img
-          src={images[2].fluid.src}
-          srcSet={images[2].fluid.srcSet}
-          sizes={images[2].fluid.sizes}
-          alt=""
+          src={images[2].src}
+          alt={images[2].alt}
+          width={images[2].width}
+          height={images[2].height}
           style={{ transform: `translateZ(${coords.x / 20}px)` }}
         />
         <Img
-          src={images[3].fluid.src}
-          srcSet={images[3].fluid.srcSet}
-          sizes={images[3].fluid.sizes}
-          alt=""
+          src={images[3].src}
+          alt={images[3].alt}
+          width={images[3].width}
+          height={images[3].height}
           style={{ transform: `translateZ(${coords.x / 20}px)` }}
         />
         <HoverLink coords={coords} sectionID="discord">

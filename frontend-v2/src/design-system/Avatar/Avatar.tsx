@@ -2,16 +2,10 @@
 
 import styled, { css } from "styled-components";
 
-export type AvatarImage = {
-  src: string;
-  srcSet?: string;
-  sizes?: string;
-  aspectRatio?: number;
-  base64?: string;
-};
+import type { ImageAsset } from "@/lib/cms";
 
 export type AvatarProps = {
-  image?: AvatarImage | null;
+  image?: ImageAsset | null;
   size?: "small" | "large" | string;
   className?: string;
   index?: number;
@@ -22,9 +16,9 @@ export const Avatar = ({ image, className, size, index }: AvatarProps) => {
     return (
       <StyledAvatar
         src={image.src}
-        srcSet={image.srcSet}
-        sizes={image.sizes}
-        alt=""
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
         className={className}
         $size={size}
         $index={index}

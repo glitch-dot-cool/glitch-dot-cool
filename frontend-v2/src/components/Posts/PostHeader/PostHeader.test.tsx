@@ -12,21 +12,16 @@ vi.mock("next/navigation", () => ({
 
 const authors = [
   {
-    id: 1,
-    author_name: "Borg",
-    avatar: [
-      {
-        localFile: {
-          childImageSharp: {
-            fluid: { src: "https://example.com/image.jpg" },
-          },
-        },
-      },
-    ],
+    id: "author-borg",
+    author_name: "borg",
+    avatar: {
+      src: "https://example.com/borg.jpg",
+      alt: "borg",
+    },
   },
   {
-    id: 2,
-    author_name: "Blorg",
+    id: "author-blorg",
+    author_name: "blorg",
     avatar: null,
   },
 ];
@@ -57,11 +52,11 @@ describe("PostHeader", () => {
     );
 
     expect(screen.getByText("by")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Borg/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /borg/i })).toHaveAttribute(
       "href",
       "/borg",
     );
-    expect(screen.getByRole("link", { name: /Blorg/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /blorg/i })).toHaveAttribute(
       "href",
       "/blorg",
     );

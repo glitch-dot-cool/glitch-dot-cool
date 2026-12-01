@@ -2,9 +2,10 @@
 
 import styled from "styled-components";
 
-import { Avatar, type AvatarImage } from "@/design-system/Avatar/Avatar";
+import { Avatar } from "@/design-system/Avatar/Avatar";
 import { Flex } from "@/design-system/Flex/Flex";
 import { Link } from "@/design-system/Link/Link";
+import type { ImageAsset } from "@/lib/cms";
 import { slugify } from "@/utils/slugify";
 
 import { ProfileContact } from "./ProfileContact";
@@ -12,7 +13,7 @@ import { ProfileLinks, type ProfileLink } from "./ProfileLinks";
 
 export type ProfileInfoProps = {
   name: string;
-  avatar?: AvatarImage | null;
+  avatar?: ImageAsset | null;
   email?: string;
   location?: string;
   links: ProfileLink[];

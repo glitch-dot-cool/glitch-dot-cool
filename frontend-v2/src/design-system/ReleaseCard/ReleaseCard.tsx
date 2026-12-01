@@ -6,30 +6,17 @@ import styled, { ThemeContext } from "styled-components";
 import { Flex } from "@/design-system/Flex/Flex";
 import { Link } from "@/design-system/Link/Link";
 import { UserCard, type UserCardUser } from "@/design-system/UserCard/UserCard";
+import type { ImageAsset } from "@/lib/cms";
 import { slugify } from "@/utils/slugify";
 
-export type ReleaseCardThumbnailImage = {
-  src: string;
-  srcSet?: string;
-  sizes?: string;
-  aspectRatio?: number;
-  base64?: string;
-};
-
 export type ReleaseCardAuthor = UserCardUser & {
-  id: string | number;
+  id: string;
 };
 
 export type ReleaseCardPost = {
   title: string;
   authors: ReleaseCardAuthor[];
-  thumbnail: {
-    localFile: {
-      childImageSharp: {
-        fluid: ReleaseCardThumbnailImage;
-      };
-    };
-  };
+  thumbnail: ImageAsset;
 };
 
 export type ReleaseCardProps = {
@@ -39,13 +26,12 @@ export type ReleaseCardProps = {
 };
 
 export const ReleaseCard = ({ post, zoom = true }: ReleaseCardProps) => {
-  const thumbnail = post.thumbnail.localFile.childImageSharp.fluid;
   const theme = useContext(ThemeContext);
   const url = `/releases/${slugify(post.title)}`;
 
   return (
     <CardLink to={url} $zoom={zoom}>
-      <Card $backgroundImage={thumbnail.src}>
+      <Card $backgroundImage={post.thumbnail.src}>
         <TextContainer>
           <Title>{post.title}</Title>
           <Byline align="center">

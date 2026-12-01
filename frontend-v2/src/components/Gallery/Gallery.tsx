@@ -8,7 +8,7 @@ import {
 } from "@/components/Gallery/GalleryItem";
 
 export type GalleryEntry = GalleryItemData & {
-  id: number;
+  id: string;
   description?: string;
   link?: string;
 };

@@ -11,16 +11,11 @@ vi.mock("next/navigation", () => ({
 }));
 
 const user = {
-  author_name: "Alex",
-  avatar: [
-    {
-      localFile: {
-        childImageSharp: {
-          fluid: { src: "https://example.com/alex.jpg" },
-        },
-      },
-    },
-  ],
+  author_name: "zorg",
+  avatar: {
+    src: "https://example.com/zorg.jpg",
+    alt: "zorg",
+  },
 };
 
 describe("UserCard", () => {
@@ -31,9 +26,9 @@ describe("UserCard", () => {
       </ThemeProvider>,
     );
 
-    expect(screen.getByRole("link", { name: /Alex/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /zorg/i })).toHaveAttribute(
       "href",
-      "/alex",
+      "/zorg",
     );
   });
 
@@ -44,7 +39,7 @@ describe("UserCard", () => {
       </ThemeProvider>,
     );
 
-    expect(screen.getByText("Alex")).toBeInTheDocument();
-    expect(screen.getByRole("link")).toHaveAttribute("href", "/alex");
+    expect(screen.getByText("zorg")).toBeInTheDocument();
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/zorg");
   });
 });

@@ -11,16 +11,11 @@ vi.mock("next/navigation", () => ({
 }));
 
 const author = {
-  author_name: "Alex",
-  avatar: [
-    {
-      localFile: {
-        childImageSharp: {
-          fluid: { src: "https://example.com/alex.jpg" },
-        },
-      },
-    },
-  ],
+  author_name: "zorg",
+  avatar: {
+    src: "https://example.com/zorg.jpg",
+    alt: "zorg",
+  },
 };
 
 const blogPost: PostRowCardPost = {
@@ -32,15 +27,8 @@ const blogPost: PostRowCardPost = {
 const blogPostWithThumbnail: PostRowCardPost = {
   ...blogPost,
   thumbnail: {
-    localFile: {
-      childImageSharp: {
-        fluid: {
-          src: "https://example.com/thumb.jpg",
-          srcSet: "https://example.com/thumb.jpg 1x",
-          sizes: "80px",
-        },
-      },
-    },
+    src: "https://example.com/thumb.jpg",
+    alt: "Hello World",
   },
 };
 
@@ -58,16 +46,16 @@ describe("PostRowCard", () => {
 
     expect(
       screen.getByRole("link", { name: /Hello World/i }),
-    ).toHaveAttribute("href", "/alex/hello-world");
+    ).toHaveAttribute("href", "/zorg/hello-world");
     expect(screen.getByRole("heading", { name: "Hello World" })).toBeInTheDocument();
   });
 
-  it("renders a thumbnail image when fluid src is present", () => {
+  it("renders a thumbnail image when src is present", () => {
     const { container } = renderCard(blogPostWithThumbnail);
 
     const img = container.querySelector('img[src="https://example.com/thumb.jpg"]');
     expect(img).toBeInTheDocument();
-    expect(img).toHaveAttribute("srcset", "https://example.com/thumb.jpg 1x");
+    expect(img).toHaveAttribute("alt", "Hello World");
   });
 
   it("renders a placeholder when thumbnail is missing", () => {
@@ -84,14 +72,14 @@ describe("PostRowCard", () => {
       ...blogPost,
       authors: [
         author,
-        { author_name: "Bea" },
-        { author_name: "Cam" },
+        { author_name: "borg" },
+        { author_name: "blorg" },
       ],
     });
 
-    expect(screen.getByText("Alex")).toBeInTheDocument();
-    expect(screen.getByText("Bea")).toBeInTheDocument();
-    expect(screen.getByText("Cam")).toBeInTheDocument();
+    expect(screen.getByText("zorg")).toBeInTheDocument();
+    expect(screen.getByText("borg")).toBeInTheDocument();
+    expect(screen.getByText("blorg")).toBeInTheDocument();
   });
 
   it("builds project, release, and community URLs", () => {

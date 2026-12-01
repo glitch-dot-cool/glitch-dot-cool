@@ -14,25 +14,17 @@ const post: ReleaseCardPost = {
   title: "Glitch Pack Vol 1",
   authors: [
     {
-      id: 1,
-      author_name: "Alex",
-      avatar: [
-        {
-          localFile: {
-            childImageSharp: {
-              fluid: { src: "https://example.com/alex.jpg" },
-            },
-          },
-        },
-      ],
+      id: "author-zorg",
+      author_name: "zorg",
+      avatar: {
+        src: "https://example.com/zorg.jpg",
+        alt: "zorg",
+      },
     },
   ],
   thumbnail: {
-    localFile: {
-      childImageSharp: {
-        fluid: { src: "https://example.com/release.jpg" },
-      },
-    },
+    src: "https://example.com/release.jpg",
+    alt: "Glitch Pack Vol 1",
   },
 };
 
@@ -52,18 +44,16 @@ describe("ReleaseCard", () => {
       screen.getByRole("heading", { level: 2, name: "Glitch Pack Vol 1" }),
     ).toBeInTheDocument();
     expect(screen.getByText("by")).toBeInTheDocument();
-    expect(
-      container.querySelector('a[href="/alex"]'),
-    ).toBeInTheDocument();
+    expect(container.querySelector('a[href="/zorg"]')).toBeInTheDocument();
   });
 
   it("uses micro avatars when there are more than two authors", () => {
     const multiAuthorPost: ReleaseCardPost = {
       ...post,
       authors: [
-        { id: 1, author_name: "Alex" },
-        { id: 2, author_name: "Sam" },
-        { id: 3, author_name: "Riley" },
+        { id: "1", author_name: "zorg" },
+        { id: "2", author_name: "borg" },
+        { id: "3", author_name: "blorg" },
       ],
     };
 
@@ -73,9 +63,9 @@ describe("ReleaseCard", () => {
       </ThemeProvider>,
     );
 
-    expect(screen.getByText("Alex")).toBeInTheDocument();
-    expect(screen.getByText("Sam")).toBeInTheDocument();
-    expect(screen.getByText("Riley")).toBeInTheDocument();
+    expect(screen.getByText("zorg")).toBeInTheDocument();
+    expect(screen.getByText("borg")).toBeInTheDocument();
+    expect(screen.getByText("blorg")).toBeInTheDocument();
     expect(screen.getAllByRole("link")).toHaveLength(4);
   });
 });

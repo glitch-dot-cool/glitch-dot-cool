@@ -12,16 +12,16 @@ vi.mock("next/navigation", () => ({
 
 const posts: CategoryListPost[] = [
   {
-    strapiId: 1,
+    id: "post-1",
     title: "First Post",
     type: "blog",
-    authors: [{ author_name: "Alex" }],
+    authors: [{ author_name: "zorg" }],
   },
   {
-    strapiId: 2,
+    id: "post-2",
     title: "Second Post",
     type: "community",
-    authors: [{ author_name: "Bea" }],
+    authors: [{ author_name: "borg" }],
   },
 ];
 
@@ -34,7 +34,7 @@ function renderList(listPosts: CategoryListPost[] = posts) {
 }
 
 describe("CategoryList", () => {
-  it("renders a ListItem for each post keyed by strapiId", () => {
+  it("renders a ListItem for each post keyed by id", () => {
     renderList();
 
     expect(
@@ -45,7 +45,7 @@ describe("CategoryList", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /First Post/i }),
-    ).toHaveAttribute("href", "/alex/first-post");
+    ).toHaveAttribute("href", "/zorg/first-post");
     expect(
       screen.getByRole("link", { name: /Second Post/i }),
     ).toHaveAttribute("href", "/community/second-post");

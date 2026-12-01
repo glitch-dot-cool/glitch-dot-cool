@@ -6,29 +6,16 @@ import styled, { ThemeContext } from "styled-components";
 import { Flex } from "@/design-system/Flex/Flex";
 import { Link } from "@/design-system/Link/Link";
 import { UserCard, type UserCardUser } from "@/design-system/UserCard/UserCard";
+import type { ImageAsset } from "@/lib/cms";
 import { slugify } from "@/utils/slugify";
 
 export type PostCardType = "blog" | "project" | "release" | "community";
-
-export type PostCardThumbnailImage = {
-  src: string;
-  srcSet?: string;
-  sizes?: string;
-  aspectRatio?: number;
-  base64?: string;
-};
 
 export type PostCardPost = {
   title: string;
   type: PostCardType;
   authors?: UserCardUser[] | null;
-  thumbnail: {
-    localFile: {
-      childImageSharp: {
-        fluid: PostCardThumbnailImage;
-      };
-    };
-  };
+  thumbnail: ImageAsset;
 };
 
 export type PostCardProps = {
@@ -65,14 +52,13 @@ export const PostCard = ({
   zoom = true,
   shrink = true,
 }: PostCardProps) => {
-  const thumbnail = post.thumbnail.localFile.childImageSharp.fluid;
   const theme = useContext(ThemeContext);
   const url = setUrl(post);
   const avatarSize = (post.authors?.length ?? 0) > 2 ? "micro" : "small";
 
   return (
     <CardLink to={url} $zoom={zoom} $shrink={shrink}>
-      <Card $padding={padding} $backgroundImage={thumbnail.src}>
+      <Card $padding={padding} $backgroundImage={post.thumbnail.src}>
         <TextContainer $type={type}>
           <Title>{post.title}</Title>
           <Byline align="center">

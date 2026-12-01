@@ -2,34 +2,27 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, render, screen } from "@testing-library/react";
 import { ThemeProvider } from "styled-components";
 
+import type { ImageAsset } from "@/lib/cms";
 import { lightTheme } from "@/styles/theme";
 
-import { About, type AboutImage, type AboutProps } from "./About";
+import { About, type AboutProps } from "./About";
 
 const images: AboutProps["images"] = [
   {
-    fluid: {
-      src: "https://example.com/zorg-about-1.jpg",
-      srcSet: "https://example.com/zorg-about-1.jpg 1x",
-    },
+    src: "https://example.com/zorg-about-1.jpg",
+    alt: "about 1",
   },
   {
-    fluid: {
-      src: "https://example.com/borg-about-2.jpg",
-      srcSet: "https://example.com/borg-about-2.jpg 1x",
-    },
+    src: "https://example.com/borg-about-2.jpg",
+    alt: "about 2",
   },
   {
-    fluid: {
-      src: "https://example.com/zorg-about-3.jpg",
-      srcSet: "https://example.com/zorg-about-3.jpg 1x",
-    },
+    src: "https://example.com/zorg-about-3.jpg",
+    alt: "about 3",
   },
   {
-    fluid: {
-      src: "https://example.com/borg-about-4.jpg",
-      srcSet: "https://example.com/borg-about-4.jpg 1x",
-    },
+    src: "https://example.com/borg-about-4.jpg",
+    alt: "about 4",
   },
 ];
 
@@ -67,7 +60,7 @@ describe("About", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders the required four fluid images as img elements", () => {
+  it("renders the required four images as img elements", () => {
     const { container } = renderAbout();
 
     const imgs = container.querySelectorAll("img");
@@ -144,17 +137,18 @@ describe("About", () => {
     vi.useRealTimers();
   });
 
-  it("requires fluid.src on each of the four images", () => {
+  it("requires src on each of the four ImageAsset images", () => {
     const requiredImages: readonly [
-      AboutImage,
-      AboutImage,
-      AboutImage,
-      AboutImage,
+      ImageAsset,
+      ImageAsset,
+      ImageAsset,
+      ImageAsset,
     ] = images;
 
     expect(requiredImages).toHaveLength(4);
     for (const image of requiredImages) {
-      expect(image.fluid.src).toBeTruthy();
+      expect(image.src).toBeTruthy();
+      expect(image.alt).toBeTruthy();
     }
   });
 });

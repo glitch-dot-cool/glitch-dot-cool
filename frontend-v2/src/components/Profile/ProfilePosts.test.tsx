@@ -34,14 +34,11 @@ const posts: ProfilePost[] = [
 
 const gallery: GalleryEntry[] = [
   {
-    id: 10,
+    id: "gallery-noise",
     title: "Noise Floor",
-    item: {
-      localFile: {
-        childImageSharp: {
-          fluid: { src: "https://example.com/noise.jpg" },
-        },
-      },
+    image: {
+      src: "https://example.com/noise.jpg",
+      alt: "Noise Floor",
     },
   },
 ];

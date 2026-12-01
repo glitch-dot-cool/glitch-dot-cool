@@ -7,7 +7,7 @@ import { lightTheme } from "@/styles/theme";
 import { ProfileNav, type ProfileNavPost } from "./ProfileNav";
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/alex-g/posts",
+  usePathname: () => "/zorg/posts",
 }));
 
 const postsWithRelease: ProfileNavPost[] = [
@@ -21,8 +21,8 @@ const postsWithoutRelease: ProfileNavPost[] = [
 ];
 
 function renderNav({
-  name = "Alex G",
-  gallery = [{ id: 1 }],
+  name = "zorg",
+  gallery = [{ id: "gallery-1" }],
   posts = postsWithRelease,
 }: {
   name?: string;
@@ -38,15 +38,15 @@ function renderNav({
 
 describe("ProfileNav", () => {
   it("renders all and posts links from required name", () => {
-    renderNav({ name: "Alex G" });
+    renderNav({ name: "zorg" });
 
     expect(screen.getByRole("link", { name: "all" })).toHaveAttribute(
       "href",
-      "/alex-g",
+      "/zorg",
     );
     expect(screen.getByRole("link", { name: "posts" })).toHaveAttribute(
       "href",
-      "/alex-g/posts",
+      "/zorg/posts",
     );
   });
 
@@ -55,7 +55,7 @@ describe("ProfileNav", () => {
 
     expect(screen.getByRole("link", { name: "releases" })).toHaveAttribute(
       "href",
-      "/alex-g/releases",
+      "/zorg/releases",
     );
   });
 
@@ -68,11 +68,11 @@ describe("ProfileNav", () => {
   });
 
   it("shows gallery when gallery has items", () => {
-    renderNav({ gallery: [{ id: 1 }] });
+    renderNav({ gallery: [{ id: "gallery-1" }] });
 
     expect(screen.getByRole("link", { name: "gallery" })).toHaveAttribute(
       "href",
-      "/alex-g/gallery",
+      "/zorg/gallery",
     );
   });
 

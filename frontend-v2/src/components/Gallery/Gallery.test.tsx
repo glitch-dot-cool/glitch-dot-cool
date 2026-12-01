@@ -12,25 +12,19 @@ vi.mock("next/navigation", () => ({
 
 const gallery: GalleryEntry[] = [
   {
-    id: 1,
+    id: "gallery-1",
     title: "Neon Grid",
-    item: {
-      localFile: {
-        childImageSharp: {
-          fluid: { src: "https://example.com/neon.jpg" },
-        },
-      },
+    image: {
+      src: "https://example.com/neon.jpg",
+      alt: "Neon Grid",
     },
   },
   {
-    id: 2,
+    id: "gallery-2",
     title: "Static Bloom",
-    item: {
-      localFile: {
-        childImageSharp: {
-          fluid: { src: "https://example.com/static.jpg" },
-        },
-      },
+    image: {
+      src: "https://example.com/static.jpg",
+      alt: "Static Bloom",
     },
   },
 ];

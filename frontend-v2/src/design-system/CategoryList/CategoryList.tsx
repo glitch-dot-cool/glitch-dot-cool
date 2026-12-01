@@ -7,7 +7,7 @@ import type { PostRowCardPost } from "@/design-system/PostRowCard/PostRowCard";
 import { ListItem } from "./ListItem";
 
 export type CategoryListPost = PostRowCardPost & {
-  strapiId: number;
+  id: string;
 };
 
 export type CategoryListProps = {
@@ -18,7 +18,7 @@ export const CategoryList = ({ posts }: CategoryListProps) => {
   return (
     <Container>
       {posts.map((post) => (
-        <ListItem key={post.strapiId} post={post} />
+        <ListItem key={post.id} post={post} />
       ))}
     </Container>
   );

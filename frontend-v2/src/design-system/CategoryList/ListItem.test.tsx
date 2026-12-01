@@ -13,7 +13,7 @@ vi.mock("next/navigation", () => ({
 const post = {
   title: "Recent Note",
   type: "blog" as const,
-  authors: [{ author_name: "Alex" }],
+  authors: [{ author_name: "zorg" }],
 };
 
 describe("ListItem", () => {
@@ -29,7 +29,7 @@ describe("ListItem", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /Recent Note/i }),
-    ).toHaveAttribute("href", "/alex/recent-note");
+    ).toHaveAttribute("href", "/zorg/recent-note");
 
     const card = container.querySelector("a > div");
     expect(card).toBeTruthy();

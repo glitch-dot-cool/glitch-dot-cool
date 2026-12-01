@@ -12,37 +12,31 @@ vi.mock("next/navigation", () => ({
 
 const img: GalleryItemData = {
   title: "Neon Grid",
-  item: {
-    localFile: {
-      childImageSharp: {
-        fluid: {
-          src: "https://example.com/neon.jpg",
-          srcSet: "https://example.com/neon.jpg 1x",
-        },
-      },
-    },
+  image: {
+    src: "https://example.com/neon.jpg",
+    alt: "Neon Grid",
   },
 };
 
 function renderItem(props: { img?: GalleryItemData; author?: string } = {}) {
   return render(
     <ThemeProvider theme={lightTheme}>
-      <GalleryItem img={props.img ?? img} author={props.author ?? "Zorgo"} />
+      <GalleryItem img={props.img ?? img} author={props.author ?? "zorg"} />
     </ThemeProvider>,
   );
 }
 
 describe("GalleryItem", () => {
   it("links to the slugified author gallery detail path", () => {
-    renderItem({ author: "Zorgo", img });
+    renderItem({ author: "zorg", img });
 
     expect(screen.getByRole("link", { name: "Neon Grid" })).toHaveAttribute(
       "href",
-      "/zorgo/gallery/neon-grid",
+      "/zorg/gallery/neon-grid",
     );
   });
 
-  it("renders the required fluid image with title alt", () => {
+  it("renders the required image with title alt", () => {
     const { container } = renderItem();
 
     const image = container.querySelector("img");
