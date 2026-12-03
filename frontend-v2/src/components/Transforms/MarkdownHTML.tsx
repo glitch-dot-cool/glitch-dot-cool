@@ -5,6 +5,8 @@ import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import remarkUnwrapImages from "remark-unwrap-images";
 
+import { resolveMediaUrl } from "@/lib/cms";
+
 import { CodeBlock } from "./CodeBlock";
 import { Media } from "./Media";
 
@@ -12,11 +14,8 @@ export type MarkdownHTMLProps = {
   source: string;
 };
 
-export function resolveMediaUrl(imageRef: string): string {
-  return process.env.NODE_ENV === "production"
-    ? `https://api.glitch.cool${imageRef}`
-    : `http://localhost:1337${imageRef}`;
-}
+/** @deprecated Prefer importing `resolveMediaUrl` from `@/lib/cms`. */
+export { resolveMediaUrl };
 
 const markdownComponents: Components = {
   // SyntaxHighlighter already renders a <pre>; unwrap react-markdown's wrapper.

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ThemeProvider } from "styled-components";
 
+import { defaultLocalStrapiUrl } from "@/lib/cms";
 import { lightTheme } from "@/styles/theme";
 
 import { MarkdownHTML, resolveMediaUrl } from "./MarkdownHTML";
@@ -15,9 +16,15 @@ function renderMarkdown(source: string) {
 }
 
 describe("resolveMediaUrl", () => {
-  it("prefixes localhost in non-production environments", () => {
+  it("prefixes CMS uploads with the local Strapi host by default", () => {
     expect(resolveMediaUrl("/uploads/pic.jpg")).toBe(
-      "http://localhost:1337/uploads/pic.jpg",
+      `${defaultLocalStrapiUrl()}/uploads/pic.jpg`,
+    );
+  });
+
+  it("passes through absolute URLs", () => {
+    expect(resolveMediaUrl("https://cdn.example.com/pic.jpg")).toBe(
+      "https://cdn.example.com/pic.jpg",
     );
   });
 });
@@ -50,12 +57,12 @@ describe("MarkdownHTML", () => {
   });
 
   it("renders images through Media with resolved src", () => {
-    renderMarkdown('![alt text](/uploads/photo.jpg)');
+    renderMarkdown("![alt text](/uploads/photo.jpg)");
 
     const img = screen.getByRole("img", { name: "alt text" });
     expect(img).toHaveAttribute(
       "src",
-      "http://localhost:1337/uploads/photo.jpg",
+      `${defaultLocalStrapiUrl()}/uploads/photo.jpg`,
     );
   });
 });

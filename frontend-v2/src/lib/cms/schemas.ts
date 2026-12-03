@@ -113,8 +113,10 @@ export const StrapiMediaObjectSchema = v.looseObject({
   height: v.nullish(v.number()),
 });
 
+// Array MUST come first: arrays are objects, so looseObject would otherwise
+// "win" the union and turn `[{ url }]` into `{ "0": { url } }` (no top-level url).
 export const StrapiMediaSchema = v.nullish(
-  v.union([StrapiMediaObjectSchema, v.array(StrapiMediaObjectSchema)]),
+  v.union([v.array(StrapiMediaObjectSchema), StrapiMediaObjectSchema]),
 );
 export type StrapiMedia = v.InferOutput<typeof StrapiMediaSchema>;
 

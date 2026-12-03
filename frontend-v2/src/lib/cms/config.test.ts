@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  defaultLocalStrapiUrl,
   getCmsMode,
   getStrapiBaseUrl,
+  getStrapiMediaBaseUrl,
   resolveMediaUrl,
   shouldUseFixtures,
 } from "./config";
@@ -55,6 +57,26 @@ describe("getCmsMode / shouldUseFixtures", () => {
   });
 });
 
+describe("getStrapiMediaBaseUrl", () => {
+  it("uses configured Strapi URL when present", () => {
+    expect(
+      getStrapiMediaBaseUrl({ STRAPI_URL: "https://cms.example.com/" }),
+    ).toBe("https://cms.example.com");
+  });
+
+  it("falls back to production API host in production", () => {
+    expect(getStrapiMediaBaseUrl({ NODE_ENV: "production" })).toBe(
+      "https://api.glitch.cool",
+    );
+  });
+
+  it("falls back to local Strapi in non-production", () => {
+    expect(getStrapiMediaBaseUrl({ NODE_ENV: "development" })).toBe(
+      defaultLocalStrapiUrl(),
+    );
+  });
+});
+
 describe("resolveMediaUrl", () => {
   it("passes through absolute and data URLs", () => {
     expect(resolveMediaUrl("https://cdn.example.com/a.jpg", {})).toBe(
@@ -62,6 +84,15 @@ describe("resolveMediaUrl", () => {
     );
     expect(resolveMediaUrl("data:image/png;base64,abc", {})).toBe(
       "data:image/png;base64,abc",
+    );
+  });
+
+  it("keeps Next public fixture/about paths site-relative", () => {
+    expect(resolveMediaUrl("/fixtures/avatars/zorg.png", {})).toBe(
+      "/fixtures/avatars/zorg.png",
+    );
+    expect(resolveMediaUrl("/about/aboutpage_claude.jpg", {})).toBe(
+      "/about/aboutpage_claude.jpg",
     );
   });
 
@@ -73,8 +104,13 @@ describe("resolveMediaUrl", () => {
     ).toBe("https://cms.example.com/uploads/x.jpg");
   });
 
-  it("normalizes relative paths when no base URL is configured", () => {
-    expect(resolveMediaUrl("uploads/x.jpg", {})).toBe("/uploads/x.jpg");
+  it("prefixes uploads with the local fallback when no base URL is configured", () => {
+    expect(resolveMediaUrl("uploads/x.jpg", { NODE_ENV: "test" })).toBe(
+      `${defaultLocalStrapiUrl()}/uploads/x.jpg`,
+    );
+  });
+
+  it("returns empty string for nullish input", () => {
     expect(resolveMediaUrl(null, {})).toBe("");
   });
 });

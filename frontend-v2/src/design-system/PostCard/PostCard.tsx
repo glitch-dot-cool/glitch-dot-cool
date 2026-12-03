@@ -85,7 +85,7 @@ const Card = styled.div<{ $padding?: string; $backgroundImage: string }>`
   padding: ${({ $padding }) => $padding || "6rem"};
   height: 100%;
   display: flex;
-  background-image: url(${({ $backgroundImage }) => $backgroundImage});
+  background-image: url("${({ $backgroundImage }) => $backgroundImage}");
   background-size: cover;
   background-position: center;
 

@@ -2,6 +2,8 @@ export {
   defaultLocalStrapiUrl,
   getCmsMode,
   getStrapiBaseUrl,
+  getStrapiMediaBaseUrl,
+  isSiteLocalMediaPath,
   resolveMediaUrl,
   shouldUseFixtures,
   type CmsEnv,

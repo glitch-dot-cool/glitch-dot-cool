@@ -60,7 +60,7 @@ const Card = styled.div<{ $backgroundImage: string }>`
   height: 0;
   display: flex;
   position: relative;
-  background-image: url(${({ $backgroundImage }) => $backgroundImage});
+  background-image: url("${({ $backgroundImage }) => $backgroundImage}");
   background-size: cover;
   background-position: center;
 `;
