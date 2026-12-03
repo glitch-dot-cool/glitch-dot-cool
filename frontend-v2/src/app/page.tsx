@@ -1,6 +1,7 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 
-import { HomeView } from "@/components/Home/HomeView";
+import { HomeFallback, HomeView } from "@/components/Home/HomeView";
 import { listPosts } from "@/lib/cms";
 import { POST_TYPE } from "@/lib/postType";
 import { formatPostDate } from "@/utils/formatPostDate";
@@ -9,7 +10,15 @@ export const metadata: Metadata = {
   title: "home",
 };
 
-export default async function HomePage() {
+export default function HomePage() {
+  return (
+    <Suspense fallback={<HomeFallback />}>
+      <HomePosts />
+    </Suspense>
+  );
+}
+
+async function HomePosts() {
   const posts = await listPosts({ skipFrontpage: false, limit: 120 });
 
   const carouselPosts = posts

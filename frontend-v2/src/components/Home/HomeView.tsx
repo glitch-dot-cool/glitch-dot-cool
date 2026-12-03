@@ -49,6 +49,25 @@ export const HomeView = ({
   );
 };
 
+export function HomeFallback() {
+  return (
+    <PostsContainer>
+      <Projects>projects &amp; releases</Projects>
+      <CarouselPlaceholder />
+      <CategoryLists>
+        <Category>
+          <CategoryHeaders>recent posts</CategoryHeaders>
+          <ListPlaceholder />
+        </Category>
+        <Category>
+          <CategoryHeaders>community posts</CategoryHeaders>
+          <ListPlaceholder />
+        </Category>
+      </CategoryLists>
+    </PostsContainer>
+  );
+}
+
 const PostsContainer = styled.div`
   :last-child {
     margin-bottom: 2rem;
@@ -93,6 +112,21 @@ const CategoryLists = styled.div`
     justify-content: center;
     margin-top: 0;
   }
+`;
+
+const CarouselPlaceholder = styled.div`
+  min-height: 22rem;
+  margin: 2rem;
+  background: ${({ theme }) => theme.colors.scale_4};
+
+  @media only screen and (max-width: 1100px) {
+    margin: 0;
+  }
+`;
+
+const ListPlaceholder = styled.div`
+  height: 480px;
+  background: ${({ theme }) => theme.colors.card_odd};
 `;
 
 const Projects = styled(Title)`
