@@ -43,4 +43,21 @@ describe("GalleryItem", () => {
     expect(image).toHaveAttribute("src", "https://example.com/neon.jpg");
     expect(image).toHaveAttribute("alt", "Neon Grid");
   });
+
+  it("omits intrinsic width/height so CSS aspect-ratio can keep thumbs square", () => {
+    const { container } = renderItem({
+      img: {
+        ...img,
+        image: {
+          ...img.image,
+          width: 3510,
+          height: 7020,
+        },
+      },
+    });
+
+    const image = container.querySelector("img");
+    expect(image).not.toHaveAttribute("width");
+    expect(image).not.toHaveAttribute("height");
+  });
 });

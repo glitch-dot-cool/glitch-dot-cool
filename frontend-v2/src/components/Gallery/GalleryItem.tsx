@@ -18,25 +18,33 @@ export type GalleryItemProps = {
 
 export const GalleryItem = ({ img, author }: GalleryItemProps) => {
   return (
-    <Link to={`/${slugify(author)}/gallery/${slugify(img.title)}`}>
+    <ItemLink to={`/${slugify(author)}/gallery/${slugify(img.title)}`}>
       <ThumbnailContainer>
+        {/*
+          Don't pass intrinsic width/height — a definite HTML height makes
+          browsers ignore CSS aspect-ratio and makes the cell waaaay too tall
+        */}
         <GalleryThumbnail
           src={img.image.src}
           alt={img.image.alt || img.title}
-          width={img.image.width}
-          height={img.image.height}
         />
       </ThumbnailContainer>
-    </Link>
+    </ItemLink>
   );
 };
 
+const ItemLink = styled(Link)`
+  display: block;
+  width: 100%;
+`;
+
 const GalleryThumbnail = styled.img`
   will-change: opacity, transform;
+  display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  display: block;
   transition: 0.2s ease-out all;
 
   &:hover {
