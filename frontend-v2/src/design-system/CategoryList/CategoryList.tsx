@@ -28,7 +28,7 @@ const Container = styled.div`
   max-height: 480px;
   overflow-y: scroll;
 
-  a:nth-child(odd) > div {
+  > div:nth-child(odd) {
     background: ${({ theme }) => theme.colors.card_odd};
   }
 `;

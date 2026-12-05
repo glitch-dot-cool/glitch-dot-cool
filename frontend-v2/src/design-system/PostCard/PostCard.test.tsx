@@ -101,6 +101,13 @@ describe("PostCard", () => {
     expect(screen.getByRole("heading", { level: 2, name: "zorg" })).toBeInTheDocument();
   });
 
+  it("keeps the card link and the author links as siblings, not nested", () => {
+    const { container } = renderPostCard();
+
+    expect(screen.getAllByRole("link")).toHaveLength(2);
+    expect(container.querySelector("a a")).not.toBeInTheDocument();
+  });
+
   it("uses micro avatars when more than two authors", () => {
     renderPostCard({
       post: makePost({

@@ -1,5 +1,7 @@
 export { Link } from "./Link/Link";
 export { ExternalLink } from "./ExternalLink/ExternalLink";
+export { LinkBox, LinkOverlay } from "./LinkBox/LinkBox";
+export type { LinkOverlayProps } from "./LinkBox/LinkBox";
 export { lightTheme, darkTheme } from "@/styles/theme";
 export type { AppTheme, ThemeColors } from "@/styles/theme";
 export { UserCard } from "./UserCard/UserCard";

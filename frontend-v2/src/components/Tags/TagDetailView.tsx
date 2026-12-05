@@ -53,7 +53,6 @@ const Container = styled.div`
 const PostsContainer = styled.div`
   margin-top: 2rem;
 
-  > a > div,
   > div {
     margin-bottom: 2rem;
   }

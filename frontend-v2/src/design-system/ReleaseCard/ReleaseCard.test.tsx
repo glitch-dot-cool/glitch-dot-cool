@@ -46,6 +46,7 @@ describe("ReleaseCard", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("by")).toBeInTheDocument();
     expect(container.querySelector('a[href="/zorg"]')).toBeInTheDocument();
+    expect(container.querySelector("a a")).not.toBeInTheDocument();
   });
 
   it("uses micro avatars when there are more than two authors", () => {

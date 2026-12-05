@@ -32,6 +32,7 @@ export const HomeView = ({
               authors: post.authors,
               thumbnail: post.thumbnail!,
             }}
+            lift={false}
           />
         ))}
       </Carousel>

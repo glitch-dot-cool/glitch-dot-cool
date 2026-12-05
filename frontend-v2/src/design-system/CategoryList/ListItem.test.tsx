@@ -32,7 +32,7 @@ describe("ListItem", () => {
       screen.getByRole("link", { name: /Recent Note/i }),
     ).toHaveAttribute("href", "/zorg/recent-note");
 
-    const card = container.querySelector("a > div");
+    const card = container.firstElementChild;
     expect(card).toBeTruthy();
     expect(getComputedStyle(card!).padding).toBe("1.5rem");
   });

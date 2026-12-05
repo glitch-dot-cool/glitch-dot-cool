@@ -4,7 +4,7 @@ import { useContext } from "react";
 import styled, { ThemeContext } from "styled-components";
 
 import { Flex } from "@/design-system/Flex/Flex";
-import { Link } from "@/design-system/Link/Link";
+import { LinkBox, LinkOverlay } from "@/design-system/LinkBox/LinkBox";
 import { UserCard, type UserCardUser } from "@/design-system/UserCard/UserCard";
 import type { ImageAsset } from "@/lib/cms";
 import { POST_TYPE } from "@/lib/postType";
@@ -31,7 +31,8 @@ export const ReleaseCard = ({ post, zoom = true }: ReleaseCardProps) => {
   const url = `/releases/${slugify(post.title)}`;
 
   return (
-    <CardLink to={url} $zoom={zoom}>
+    <CardBox $zoom={zoom}>
+      <LinkOverlay to={url} label={post.title} />
       <Card $backgroundImage={post.thumbnail.src}>
         <TextContainer>
           <Title>{post.title}</Title>
@@ -51,7 +52,7 @@ export const ReleaseCard = ({ post, zoom = true }: ReleaseCardProps) => {
           </Byline>
         </TextContainer>
       </Card>
-    </CardLink>
+    </CardBox>
   );
 };
 
@@ -66,17 +67,16 @@ const Card = styled.div<{ $backgroundImage: string }>`
   background-repeat: no-repeat;
 `;
 
-const CardLink = styled(Link)<{ $zoom: boolean }>`
+const CardBox = styled(LinkBox)<{ $zoom: boolean }>`
   will-change: transform, opacity, box-shadow;
   transform: scale(1) translate(0px, 0px);
   box-shadow: 0px 0px 0px ${(props) => props.theme.colors.box_shadow};
-  transition:
-    0.1s ease transform,
-    0.1s ease transform opacity,
-    0.1s ease transform box-shadow;
+  /* Snaps in on hover, eases back out. */
+  transition: 0.2s ease all;
   overflow: hidden;
 
   &:hover {
+    transition: none;
     opacity: 0.9;
     transform: scale(1.03) translate(-3px, -3px);
     box-shadow:

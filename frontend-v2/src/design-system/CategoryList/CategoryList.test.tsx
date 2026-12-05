@@ -53,11 +53,15 @@ describe("CategoryList", () => {
   });
 
   it("applies odd-row card background via list container styles", () => {
-    const { container } = renderList();
+    renderList();
 
-    const oddCard = container.querySelector("a:nth-child(odd) > div");
-    expect(oddCard).toBeTruthy();
-    expect(getComputedStyle(oddCard!).backgroundColor).toBe(
+    const [oddCard, evenCard] = ["First Post", "Second Post"].map(
+      (name) => screen.getByRole("link", { name }).parentElement!,
+    );
+    expect(getComputedStyle(oddCard).backgroundColor).toBe(
+      "rgb(217, 217, 217)",
+    );
+    expect(getComputedStyle(evenCard).backgroundColor).not.toBe(
       "rgb(217, 217, 217)",
     );
   });

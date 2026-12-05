@@ -4,7 +4,7 @@ import { memo } from "react";
 import styled, { useTheme } from "styled-components";
 
 import { Flex } from "@/design-system/Flex/Flex";
-import { Link } from "@/design-system/Link/Link";
+import { LinkBox, LinkOverlay } from "@/design-system/LinkBox/LinkBox";
 import { UserCard, type UserCardUser } from "@/design-system/UserCard/UserCard";
 import type { ImageAsset } from "@/lib/cms";
 import { POST_TYPE, type PostType } from "@/lib/postType";
@@ -64,42 +64,39 @@ export const PostRowCard = memo(function PostRowCard({
   const thumbnail = post.thumbnail;
 
   return (
-    <Link to={postSlug}>
-      <Card className={className}>
-        <Container align="center">
-          {thumbnail?.src ? (
-            <Img
-              src={thumbnail.src}
-              alt={thumbnail.alt}
-              width={thumbnail.width}
-              height={thumbnail.height}
-            />
-          ) : (
-            <PlaceholderImage
-              $gradientAngles={placeholderAngles(post.title)}
-            />
-          )}
-          <Subcontainer>
-            <Title>{post.title}</Title>
-            <Byline align="center" $size={size}>
-              {post.authors.map((author, index) => (
-                <UserCard
-                  key={`${author.author_name}-${index}`}
-                  size={size}
-                  index={index}
-                  user={author}
-                  color={theme.colors.scale_5}
-                />
-              ))}
-            </Byline>
-          </Subcontainer>
-        </Container>
-      </Card>
-    </Link>
+    <Card className={className}>
+      <LinkOverlay to={postSlug} label={post.title} />
+      <Container align="center">
+        {thumbnail?.src ? (
+          <Img
+            src={thumbnail.src}
+            alt={thumbnail.alt}
+            width={thumbnail.width}
+            height={thumbnail.height}
+          />
+        ) : (
+          <PlaceholderImage $gradientAngles={placeholderAngles(post.title)} />
+        )}
+        <Subcontainer>
+          <Title>{post.title}</Title>
+          <Byline align="center" $size={size}>
+            {post.authors.map((author, index) => (
+              <UserCard
+                key={`${author.author_name}-${index}`}
+                size={size}
+                index={index}
+                user={author}
+                color={theme.colors.scale_5}
+              />
+            ))}
+          </Byline>
+        </Subcontainer>
+      </Container>
+    </Card>
   );
 });
 
-const Card = styled.div`
+const Card = styled(LinkBox)`
   background-color: ${(props) => props.theme.colors.scale_6};
   padding: 2rem;
 

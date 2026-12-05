@@ -1,10 +1,10 @@
 "use client";
 
 import { useContext } from "react";
-import styled, { ThemeContext } from "styled-components";
+import styled, { css, ThemeContext } from "styled-components";
 
 import { Flex } from "@/design-system/Flex/Flex";
-import { Link } from "@/design-system/Link/Link";
+import { LinkBox, LinkOverlay } from "@/design-system/LinkBox/LinkBox";
 import { UserCard, type UserCardUser } from "@/design-system/UserCard/UserCard";
 import type { ImageAsset } from "@/lib/cms";
 import { POST_TYPE, type PostType } from "@/lib/postType";
@@ -21,6 +21,11 @@ export type PostCardProps = {
   post: PostCardPost;
   type?: PostType;
   padding?: string;
+  /**
+   * Lift the card on hover and, with `shrink`, press it in on click. Turn it
+   * off where the container already does this, like carousel slides.
+   */
+  lift?: boolean;
   zoom?: boolean;
   shrink?: boolean;
 };
@@ -49,6 +54,7 @@ export const PostCard = ({
   post,
   type = POST_TYPE.blog,
   padding,
+  lift = true,
   zoom = true,
   shrink = true,
 }: PostCardProps) => {
@@ -57,7 +63,8 @@ export const PostCard = ({
   const avatarSize = (post.authors?.length ?? 0) > 2 ? "micro" : "small";
 
   return (
-    <CardLink to={url} $zoom={zoom} $shrink={shrink}>
+    <CardBox $lift={lift} $zoom={zoom} $shrink={shrink}>
+      <LinkOverlay to={url} label={post.title} />
       <Card $padding={padding} $backgroundImage={post.thumbnail.src}>
         <TextContainer $type={type}>
           <Title>{post.title}</Title>
@@ -77,7 +84,7 @@ export const PostCard = ({
           </Byline>
         </TextContainer>
       </Card>
-    </CardLink>
+    </CardBox>
   );
 };
 
@@ -96,32 +103,41 @@ const Card = styled.div<{ $padding?: string; $backgroundImage: string }>`
   }
 `;
 
-const CardLink = styled(Link)<{ $zoom: boolean; $shrink: boolean }>`
+const lifted = css<{ $shrink: boolean }>`
   will-change: transform, opacity, box-shadow;
   transform: scale(1) translate(0px, 0px);
   box-shadow: 0px 0px 0px ${(props) => props.theme.colors.box_shadow};
-  transition:
-    0.1s ease transform,
-    0.1s ease transform opacity,
-    0.1s ease transform box-shadow;
+  /* Snaps in on hover, eases back out. */
+  transition: 0.2s ease all;
   overflow: hidden;
 
   &:hover {
+    transition: none;
     transform: scale(1.03) translate(-3px, -3px);
     box-shadow:
       9px 9px 0px ${(props) => props.theme.colors.box_shadow},
       6px 6px 0px ${(props) => props.theme.colors.box_shadow},
       3px 3px 0px ${(props) => props.theme.colors.box_shadow};
-
-    > div > div {
-      transform: ${({ $zoom }) => ($zoom === true ? "scale(1.05)" : null)};
-    }
   }
 
   &:active {
     opacity: 1;
     transform: ${({ $shrink }) => $shrink && `scale(0.98) translate(0px, 0px)`};
     box-shadow: 0px 0px 0px ${(props) => props.theme.colors.box_shadow};
+  }
+`;
+
+const CardBox = styled(LinkBox)<{
+  $lift: boolean;
+  $zoom: boolean;
+  $shrink: boolean;
+}>`
+  /* Card's own height: 100% needs a parent that fills the slot. */
+  height: 100%;
+  ${({ $lift }) => $lift && lifted}
+
+  &:hover > div > div {
+    transform: ${({ $zoom }) => ($zoom === true ? "scale(1.05)" : null)};
   }
 `;
 

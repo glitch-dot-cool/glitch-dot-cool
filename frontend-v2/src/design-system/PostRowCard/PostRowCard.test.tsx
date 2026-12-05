@@ -51,6 +51,14 @@ describe("PostRowCard", () => {
     expect(screen.getByRole("heading", { name: "Hello World" })).toBeInTheDocument();
   });
 
+  it("keeps the card link and the author links as siblings, not nested", () => {
+    const { container } = renderCard(blogPost);
+
+    expect(screen.getAllByRole("link")).toHaveLength(2);
+    expect(container.querySelector('a[href="/zorg"]')).toBeInTheDocument();
+    expect(container.querySelector("a a")).not.toBeInTheDocument();
+  });
+
   it("renders a thumbnail image when src is present", () => {
     const { container } = renderCard(blogPostWithThumbnail);
 
