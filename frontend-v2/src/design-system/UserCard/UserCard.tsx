@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, type MouseEventHandler } from "react";
 import styled from "styled-components";
 
 import { Avatar } from "@/design-system/Avatar/Avatar";
@@ -27,20 +26,10 @@ export const UserCard = ({
   color,
   index,
 }: UserCardProps) => {
-  const [isTooltipVisible, setIsTooltipVisible] = useState(false);
-
   if (size === "micro") {
     return (
-      <MicroCard
-        to={`/${slugify(name)}`}
-        $color={color}
-        $index={index}
-        onMouseOver={() => setIsTooltipVisible(true)}
-        onMouseOut={() => setIsTooltipVisible(false)}
-      >
-        <Tooltip $isVisible={isTooltipVisible} $index={index}>
-          {name}
-        </Tooltip>
+      <MicroCard to={`/${slugify(name)}`} $color={color} $index={index}>
+        <Tooltip>{name}</Tooltip>
         <MicroAvatar image={avatar} size="small" index={index} />
       </MicroCard>
     );
@@ -106,34 +95,47 @@ const Name = styled.h2`
   }
 `;
 
-const MicroCard = styled(Link)<{
-  $color?: string;
-  $index?: number;
-  onMouseOver?: MouseEventHandler<HTMLAnchorElement>;
-  onMouseOut?: MouseEventHandler<HTMLAnchorElement>;
-}>`
-  width: calc(14px + 4vw);
-  height: calc(14px + 4vw);
-  max-width: 3rem;
-  max-height: 3rem;
-  margin: ${({ $index }) => ($index === 0 ? "0" : "0 0 0 -15px")};
-`;
-
-const Tooltip = styled.span<{ $isVisible: boolean; $index?: number }>`
-  display: ${({ $isVisible }) => ($isVisible ? "inline" : "none")};
+const Tooltip = styled.span`
+  display: none;
   position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
   margin-top: 8px;
   background-color: black;
   color: white;
   font-family: var(--font-roboto-mono), monospace;
   font-weight: 100;
   font-size: 1.3rem;
+  line-height: 1.2;
+  white-space: nowrap;
   z-index: 2;
   pointer-events: none;
 
   &:hover + div {
     transform: scale(1.2);
     opacity: 0.9;
+  }
+`;
+
+const MicroCard = styled(Link)<{
+  $color?: string;
+  $index?: number;
+}>`
+  position: relative;
+  width: calc(14px + 4vw);
+  height: calc(14px + 4vw);
+  max-width: 3rem;
+  max-height: 3rem;
+  margin: ${({ $index }) => ($index === 0 ? "0" : "0 0 0 -15px")};
+
+  &:hover,
+  &:focus-visible {
+    z-index: 3;
+  }
+
+  &:hover ${Tooltip}, &:focus-visible ${Tooltip} {
+    display: inline;
   }
 `;
 
