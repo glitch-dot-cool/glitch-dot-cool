@@ -25,7 +25,6 @@ export const GalleryDetailView = ({
 
   const media =
     image?.src != null ? (
-      // eslint-disable-next-line @next/next/no-img-element
       <GalleryImage
         src={image.src}
         alt={image.alt}

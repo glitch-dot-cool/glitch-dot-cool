@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import styled from "styled-components";
 
 import { Filter } from "@/components/Filter/Filter";
@@ -15,22 +15,17 @@ export type TagsIndexProps = {
 
 export const TagsIndex = ({ tags }: TagsIndexProps) => {
   const [filterTerm, setFilterTerm] = useState("");
-  const [filterResult, setFilterResult] = useState(tags);
-
-  useEffect(() => {
-    setFilterResult(
-      tags.filter(({ tag }) =>
-        tag.toLowerCase().includes(filterTerm.toLowerCase()),
-      ),
-    );
-  }, [filterTerm, tags]);
+  const normalizedTerm = filterTerm.toLowerCase();
+  const filteredResult = tags.filter(({ tag }) =>
+    tag.toLowerCase().includes(normalizedTerm),
+  );
 
   return (
     <>
       <Title>tags</Title>
       <Filter setFilterTerm={setFilterTerm} path="/posts" />
       <TagContainer>
-        {filterResult.map(({ tag, id }) => (
+        {filteredResult.map(({ tag, id }) => (
           <Tag to={`/tags/${slugify(tag)}`} key={id}>
             <h2>{tag}</h2>
           </Tag>

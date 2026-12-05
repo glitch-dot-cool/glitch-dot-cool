@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import styled from "styled-components";
 
 import { Filter } from "@/components/Filter/Filter";
@@ -14,15 +14,10 @@ export type PostsIndexProps = {
 
 export const PostsIndex = ({ posts }: PostsIndexProps) => {
   const [filterTerm, setFilterTerm] = useState("");
-  const [filterResult, setFilterResult] = useState(posts);
-
-  useEffect(() => {
-    setFilterResult(
-      posts.filter(({ title }) =>
-        title.toLowerCase().includes(filterTerm.toLowerCase()),
-      ),
-    );
-  }, [filterTerm, posts]);
+  const normalizedTerm = filterTerm.toLowerCase();
+  const filterResult = posts.filter(({ title }) =>
+    title.toLowerCase().includes(normalizedTerm),
+  );
 
   return (
     <>
