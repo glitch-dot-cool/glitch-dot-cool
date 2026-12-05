@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import styled from "styled-components";
 
 import { Link } from "@/design-system/Link/Link";
@@ -8,13 +8,18 @@ import { lightTheme } from "@/styles/theme";
 
 import { FooterLinks } from "./FooterIcons";
 
-export const Footer = () => {
-  // Defer Date so Cache Components can prerender without a blocking time read.
-  const [currentYear, setCurrentYear] = useState<number | null>(null);
+// Client snapshot only. The server snapshot stays empty so Cache Components
+// can prerender without blocking.
+const subscribeToNothing = () => () => {};
+const getYear = () => new Date().getFullYear();
+const getPrerenderYear = () => null;
 
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
+export const Footer = () => {
+  const currentYear = useSyncExternalStore(
+    subscribeToNothing,
+    getYear,
+    getPrerenderYear,
+  );
 
   return (
     <StyledFooter>
