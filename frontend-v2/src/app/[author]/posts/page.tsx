@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -24,7 +25,15 @@ export async function generateMetadata({
   return { title: author?.author_name ?? "posts" };
 }
 
-export default async function AuthorPostsPage({ params }: PageProps) {
+export default function AuthorPostsPage({ params }: PageProps) {
+  return (
+    <Suspense fallback={<ProfileFallback />}>
+      <AuthorPosts params={params} />
+    </Suspense>
+  );
+}
+
+async function AuthorPosts({ params }: PageProps) {
   const { author: authorSlug } = await params;
   const author = await getAuthorBySlug(authorSlug);
   if (!author) {
@@ -37,4 +46,8 @@ export default async function AuthorPostsPage({ params }: PageProps) {
       path={`/${slugify(author.author_name)}/posts`}
     />
   );
+}
+
+function ProfileFallback() {
+  return <div style={{ minHeight: "50vh" }} aria-hidden />;
 }

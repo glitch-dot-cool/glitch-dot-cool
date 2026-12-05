@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -39,7 +40,15 @@ export async function generateMetadata({
   };
 }
 
-export default async function GalleryItemPage({ params }: PageProps) {
+export default function GalleryItemPage({ params }: PageProps) {
+  return (
+    <Suspense fallback={<div style={{ minHeight: "50vh" }} aria-hidden />}>
+      <GalleryItem params={params} />
+    </Suspense>
+  );
+}
+
+async function GalleryItem({ params }: PageProps) {
   const { author: authorSlug, item: itemSlug } = await params;
   const author = await getAuthorBySlug(authorSlug);
   if (!author) {

@@ -1,7 +1,11 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PostArticle } from "@/components/Posts/PostArticle";
+import {
+  PostArticle,
+  PostArticleFallback,
+} from "@/components/Posts/PostArticle";
 import { getAuthorBySlug, getPostByPathSlug, listPosts } from "@/lib/cms";
 import { POST_TYPE } from "@/lib/postType";
 import { deriveDescriptionFromMarkdown } from "@/utils/deriveDescriptionFromMarkdown";
@@ -61,7 +65,15 @@ export async function generateMetadata({
   };
 }
 
-export default async function BlogPostPage({ params }: PageProps) {
+export default function BlogPostPage({ params }: PageProps) {
+  return (
+    <Suspense fallback={<PostArticleFallback />}>
+      <BlogPost params={params} />
+    </Suspense>
+  );
+}
+
+async function BlogPost({ params }: PageProps) {
   const { author: authorSlug, slug } = await params;
 
   if (RESERVED_AUTHOR_SEGMENTS.has(slug)) {

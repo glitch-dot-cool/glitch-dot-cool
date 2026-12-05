@@ -59,6 +59,11 @@ export const PostArticle = ({ post }: PostArticleProps) => {
   );
 };
 
+/** Instant-nav shell placeholder while `params` + post data stream in. */
+export function PostArticleFallback() {
+  return <PostLayout aria-hidden />;
+}
+
 const PostLayout = styled.div`
   display: block;
   width: calc(1920px - (65vw));

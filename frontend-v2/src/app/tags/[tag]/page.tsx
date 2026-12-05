@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -24,7 +25,15 @@ export async function generateMetadata({
   };
 }
 
-export default async function TagDetailPage({ params }: PageProps) {
+export default function TagDetailPage({ params }: PageProps) {
+  return (
+    <Suspense fallback={<div style={{ minHeight: "50vh" }} aria-hidden />}>
+      <TagDetail params={params} />
+    </Suspense>
+  );
+}
+
+async function TagDetail({ params }: PageProps) {
   const { tag: tagSlug } = await params;
   const tag = await getTagBySlug(tagSlug);
   if (!tag) {

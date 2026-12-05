@@ -1,7 +1,11 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PostArticle } from "@/components/Posts/PostArticle";
+import {
+  PostArticle,
+  PostArticleFallback,
+} from "@/components/Posts/PostArticle";
 import { getPostByPathSlug, listPosts } from "@/lib/cms";
 import { POST_TYPE } from "@/lib/postType";
 import { deriveDescriptionFromMarkdown } from "@/utils/deriveDescriptionFromMarkdown";
@@ -32,7 +36,15 @@ export async function generateMetadata({
   };
 }
 
-export default async function CommunityDetailPage({ params }: PageProps) {
+export default function CommunityDetailPage({ params }: PageProps) {
+  return (
+    <Suspense fallback={<PostArticleFallback />}>
+      <CommunityDetail params={params} />
+    </Suspense>
+  );
+}
+
+async function CommunityDetail({ params }: PageProps) {
   const { slug } = await params;
   const post = await getPostByPathSlug(slug);
   if (!post || post.type !== POST_TYPE.community) {
