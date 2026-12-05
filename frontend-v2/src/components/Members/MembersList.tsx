@@ -10,42 +10,15 @@ export type MembersListProps = {
   authors: AuthorDetail[];
 };
 
-const mapRange = (
-  value: number,
-  start1: number,
-  stop1: number,
-  start2: number,
-  stop2: number,
-) => ((value - start1) / (stop1 - start1)) * (stop2 - start2) + start2;
-
-const colorMap: Record<number, string> = {
-  0: "red",
-  1: "yellow",
-  2: "green",
-};
-
-function sortByRecency(members: AuthorDetail[]) {
+function formatMembersForDisplay(members: AuthorDetail[]) {
   return members
     .filter((member) => member.author_name !== "glitch.cool")
     .filter((member) => member.posts.length > 0)
-    .map((member) => ({
-      ...member,
-      timestamp: new Date(
-        Math.max(
-          ...member.posts.map((p) => new Date(p.published_date).getTime()),
-        ),
-      ),
-    }))
-    .sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime())
-    .map((member, index, arr) => {
-      const color =
-        colorMap[Math.round(mapRange(index, 0, Math.max(arr.length - 1, 1), 2, 0))];
-      return { ...member, color };
-    });
+    .sort((a, b) => a.author_name.localeCompare(b.author_name));
 }
 
 export const MembersList = ({ authors }: MembersListProps) => {
-  const members = sortByRecency(authors);
+  const members = formatMembersForDisplay(authors);
 
   return (
     <>
@@ -58,8 +31,6 @@ export const MembersList = ({ authors }: MembersListProps) => {
               author_name: member.author_name,
               avatar: member.avatar,
             }}
-            recency={member.color}
-            lastPosted={member.timestamp}
           />
         ))}
       </CardContainer>

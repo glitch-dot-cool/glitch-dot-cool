@@ -6,7 +6,6 @@ import styled from "styled-components";
 import { Avatar } from "@/design-system/Avatar/Avatar";
 import { Flex } from "@/design-system/Flex/Flex";
 import { Link } from "@/design-system/Link/Link";
-import { RecencyIndicator } from "@/design-system/RecencyIndicator/RecencyIndicator";
 import type { ImageAsset } from "@/lib/cms";
 import { slugify } from "@/utils/slugify";
 
@@ -20,8 +19,6 @@ export type UserCardProps = {
   size?: string;
   color?: string;
   index?: number;
-  recency?: string;
-  lastPosted?: Date;
 };
 
 export const UserCard = ({
@@ -29,8 +26,6 @@ export const UserCard = ({
   size = "large",
   color,
   index,
-  recency,
-  lastPosted,
 }: UserCardProps) => {
   const [isTooltipVisible, setIsTooltipVisible] = useState(false);
 
@@ -62,9 +57,6 @@ export const UserCard = ({
           <CardAvatar image={avatar} size={size} />
           <Name>{name}</Name>
         </Flex>
-        {recency && lastPosted ? (
-          <RecencyIndicator recency={recency} lastPosted={lastPosted} />
-        ) : null}
       </Flex>
     </Card>
   );
