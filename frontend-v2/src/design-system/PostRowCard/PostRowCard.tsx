@@ -3,6 +3,7 @@
 import { memo } from "react";
 import styled, { useTheme } from "styled-components";
 
+import { CmsImage } from "@/components/CmsImage/CmsImage";
 import { Flex } from "@/design-system/Flex/Flex";
 import { LinkBox, LinkOverlay } from "@/design-system/LinkBox/LinkBox";
 import { UserCard, type UserCardUser } from "@/design-system/UserCard/UserCard";
@@ -68,12 +69,15 @@ export const PostRowCard = memo(function PostRowCard({
       <LinkOverlay to={postSlug} label={post.title} />
       <Container align="center">
         {thumbnail?.src ? (
-          <Img
-            src={thumbnail.src}
-            alt={thumbnail.alt}
-            width={thumbnail.width}
-            height={thumbnail.height}
-          />
+          <ThumbFrame>
+            <CmsImage
+              src={thumbnail.src}
+              alt={thumbnail.alt}
+              fill
+              sizes="5rem"
+              style={{ objectFit: "cover" }}
+            />
+          </ThumbFrame>
         ) : (
           <PlaceholderImage $gradientAngles={placeholderAngles(post.title)} />
         )}
@@ -140,11 +144,13 @@ const Subcontainer = styled.div`
   }
 `;
 
-const Img = styled.img`
+const ThumbFrame = styled.div`
+  position: relative;
   width: 5rem;
   height: 5rem;
-  object-fit: cover;
+  min-width: 5rem;
   margin-right: 2rem;
+  overflow: hidden;
 
   @media (max-width: 350px) {
     display: none;

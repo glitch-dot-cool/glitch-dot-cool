@@ -44,7 +44,7 @@ describe("GalleryItem", () => {
     expect(image).toHaveAttribute("alt", "Neon Grid");
   });
 
-  it("omits intrinsic width/height so CSS aspect-ratio can keep thumbs square", () => {
+  it("keeps a square frame and does not stamp intrinsic width/height onto the img", () => {
     const { container } = renderItem({
       img: {
         ...img,
@@ -56,7 +56,10 @@ describe("GalleryItem", () => {
       },
     });
 
+    const frame = container.querySelector("a > div");
     const image = container.querySelector("img");
+    expect(frame).toBeTruthy();
+    expect(getComputedStyle(frame!).aspectRatio.replace(/\s/g, "")).toBe("1/1");
     expect(image).not.toHaveAttribute("width");
     expect(image).not.toHaveAttribute("height");
   });

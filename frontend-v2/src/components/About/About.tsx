@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 
+import { CmsImage } from "@/components/CmsImage/CmsImage";
 import { flicker } from "@/design-system/Animations/animations";
 import type { ImageAsset } from "@/lib/cms";
 
@@ -91,16 +92,28 @@ export const About = ({ images }: AboutProps) => {
         <Img
           src={images[0].src}
           alt={images[0].alt}
-          width={images[0].width}
-          height={images[0].height}
-          style={{ transform: `translateZ(${coords.x / 20}px)` }}
+          width={images[0].width ?? 800}
+          height={images[0].height ?? 600}
+          sizes="(max-width: 1000px) 50vw, 25vw"
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: `translateZ(${coords.x / 20}px)`,
+          }}
         />
         <Img
           src={images[1].src}
           alt={images[1].alt}
-          width={images[1].width}
-          height={images[1].height}
-          style={{ transform: `translateZ(${coords.x / 20}px)` }}
+          width={images[1].width ?? 800}
+          height={images[1].height ?? 600}
+          sizes="(max-width: 1000px) 50vw, 25vw"
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: `translateZ(${coords.x / 20}px)`,
+          }}
         />
         <HoverLink coords={coords} sectionID="publishing">
           <p>
@@ -117,16 +130,28 @@ export const About = ({ images }: AboutProps) => {
         <Img
           src={images[2].src}
           alt={images[2].alt}
-          width={images[2].width}
-          height={images[2].height}
-          style={{ transform: `translateZ(${coords.x / 20}px)` }}
+          width={images[2].width ?? 800}
+          height={images[2].height ?? 600}
+          sizes="(max-width: 1000px) 50vw, 25vw"
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: `translateZ(${coords.x / 20}px)`,
+          }}
         />
         <Img
           src={images[3].src}
           alt={images[3].alt}
-          width={images[3].width}
-          height={images[3].height}
-          style={{ transform: `translateZ(${coords.x / 20}px)` }}
+          width={images[3].width ?? 800}
+          height={images[3].height ?? 600}
+          sizes="(max-width: 1000px) 50vw, 25vw"
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: `translateZ(${coords.x / 20}px)`,
+          }}
         />
         <HoverLink coords={coords} sectionID="discord">
           <p>
@@ -171,7 +196,7 @@ const Wrapper = styled.div`
   }
 `;
 
-const Img = styled.img`
+const Img = styled(CmsImage)`
   transform: translateZ(75px);
   box-shadow:
     0px 0px 10px ${({ theme }) => theme.colors.box_shadow},

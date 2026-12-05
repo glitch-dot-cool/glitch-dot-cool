@@ -3,6 +3,7 @@
 import { useContext } from "react";
 import styled, { css, ThemeContext } from "styled-components";
 
+import { CmsImage } from "@/components/CmsImage/CmsImage";
 import { Flex } from "@/design-system/Flex/Flex";
 import { LinkBox, LinkOverlay } from "@/design-system/LinkBox/LinkBox";
 import { UserCard, type UserCardUser } from "@/design-system/UserCard/UserCard";
@@ -65,7 +66,17 @@ export const PostCard = ({
   return (
     <CardBox $lift={lift} $zoom={zoom} $shrink={shrink}>
       <LinkOverlay to={url} label={post.title} />
-      <Card $padding={padding} $backgroundImage={post.thumbnail.src}>
+      <Card $padding={padding}>
+        <Cover aria-hidden>
+          <CmsImage
+            src={post.thumbnail.src}
+            alt=""
+            fill
+            sizes="(max-width: 1100px) 95vw, 40rem"
+            style={{ objectFit: "cover" }}
+            priority={false}
+          />
+        </Cover>
         <TextContainer $type={type}>
           <Title>{post.title}</Title>
           <Byline align="center">
@@ -88,19 +99,23 @@ export const PostCard = ({
   );
 };
 
-const Card = styled.div<{ $padding?: string; $backgroundImage: string }>`
+const Card = styled.div<{ $padding?: string }>`
+  position: relative;
   padding: ${({ $padding }) => $padding || "6rem"};
   height: 100%;
   display: flex;
-  background-image: url("${({ $backgroundImage }) => $backgroundImage}");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  overflow: hidden;
 
   @media only screen and (max-width: ${(props) =>
       props.theme.measurements.breakpointMobileNav}px) {
     padding: 2rem;
   }
+`;
+
+const Cover = styled.div`
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 `;
 
 const lifted = css<{ $shrink: boolean }>`
@@ -127,21 +142,9 @@ const lifted = css<{ $shrink: boolean }>`
   }
 `;
 
-const CardBox = styled(LinkBox)<{
-  $lift: boolean;
-  $zoom: boolean;
-  $shrink: boolean;
-}>`
-  /* Card's own height: 100% needs a parent that fills the slot. */
-  height: 100%;
-  ${({ $lift }) => $lift && lifted}
-
-  &:hover > div > div {
-    transform: ${({ $zoom }) => ($zoom === true ? "scale(1.05)" : null)};
-  }
-`;
-
 const TextContainer = styled.div<{ $type: PostType }>`
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -163,6 +166,20 @@ const TextContainer = styled.div<{ $type: PostType }>`
   @media only screen and (max-width: ${(props) =>
       props.theme.measurements.breakpointMobileNav}px) {
     padding: 1.5rem;
+  }
+`;
+
+const CardBox = styled(LinkBox)<{
+  $lift: boolean;
+  $zoom: boolean;
+  $shrink: boolean;
+}>`
+  /* Card's own height: 100% needs a parent that fills the slot. */
+  height: 100%;
+  ${({ $lift }) => $lift && lifted}
+
+  &:hover ${TextContainer} {
+    transform: ${({ $zoom }) => ($zoom === true ? "scale(1.05)" : null)};
   }
 `;
 

@@ -2,6 +2,7 @@
 
 import styled, { css } from "styled-components";
 
+import { CmsImage } from "@/components/CmsImage/CmsImage";
 import type { ImageAsset } from "@/lib/cms";
 
 export type AvatarProps = {
@@ -13,16 +14,17 @@ export type AvatarProps = {
 
 export const Avatar = ({ image, className, size, index }: AvatarProps) => {
   if (image?.src) {
+    const rem = size === "small" ? "2rem" : "4rem";
     return (
-      <StyledAvatar
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        className={className}
-        $size={size}
-        $index={index}
-      />
+      <AvatarFrame className={className} $size={size} $index={index}>
+        <CmsImage
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes={rem}
+          style={{ objectFit: "cover" }}
+        />
+      </AvatarFrame>
     );
   }
 
@@ -32,6 +34,8 @@ export const Avatar = ({ image, className, size, index }: AvatarProps) => {
 };
 
 const avatarStyles = css<{ $size?: string; $index?: number }>`
+  position: relative;
+  overflow: hidden;
   width: ${(props) => (props.$size === "small" ? `2rem` : `4rem`)};
   height: ${(props) => (props.$size === "small" ? `2rem` : `4rem`)};
   border-radius: 50%;
@@ -44,9 +48,8 @@ const avatarStyles = css<{ $size?: string; $index?: number }>`
   }
 `;
 
-const StyledAvatar = styled.img<{ $size?: string; $index?: number }>`
+const AvatarFrame = styled.div<{ $size?: string; $index?: number }>`
   ${avatarStyles}
-  object-fit: cover;
 `;
 
 const PlaceholderAvatar = styled.div<{ $size?: string; $index?: number }>`

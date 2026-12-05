@@ -2,6 +2,7 @@
 
 import styled from "styled-components";
 
+import { CmsImage } from "@/components/CmsImage/CmsImage";
 import { GalleryDetail } from "@/components/Gallery/GalleryDetail";
 import { ProfileInfo } from "@/components/Profile/ProfileInfo";
 import { Flex } from "@/design-system/Flex/Flex";
@@ -28,8 +29,10 @@ export const GalleryDetailView = ({
       <GalleryImage
         src={image.src}
         alt={image.alt}
-        width={image.width}
-        height={image.height}
+        width={image.width ?? 1600}
+        height={image.height ?? 1200}
+        sizes="(max-width: 960px) 100vw, 60vw"
+        style={{ width: "100%", height: "auto" }}
       />
     ) : null;
 
@@ -74,9 +77,7 @@ const ProfileWrapper = styled.div`
   }
 `;
 
-const GalleryImage = styled.img`
-  width: 100%;
-  height: auto;
+const GalleryImage = styled(CmsImage)`
   display: block;
 `;
 

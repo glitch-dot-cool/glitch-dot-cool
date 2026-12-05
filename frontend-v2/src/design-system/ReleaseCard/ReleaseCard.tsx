@@ -3,6 +3,7 @@
 import { useContext } from "react";
 import styled, { ThemeContext } from "styled-components";
 
+import { CmsImage } from "@/components/CmsImage/CmsImage";
 import { Flex } from "@/design-system/Flex/Flex";
 import { LinkBox, LinkOverlay } from "@/design-system/LinkBox/LinkBox";
 import { UserCard, type UserCardUser } from "@/design-system/UserCard/UserCard";
@@ -33,7 +34,16 @@ export const ReleaseCard = ({ post, zoom = true }: ReleaseCardProps) => {
   return (
     <CardBox $zoom={zoom}>
       <LinkOverlay to={url} label={post.title} />
-      <Card $backgroundImage={post.thumbnail.src}>
+      <Card>
+        <Cover aria-hidden>
+          <CmsImage
+            src={post.thumbnail.src}
+            alt=""
+            fill
+            sizes="(max-width: 1100px) 95vw, 40rem"
+            style={{ objectFit: "cover" }}
+          />
+        </Cover>
         <TextContainer>
           <Title>{post.title}</Title>
           <Byline align="center">
@@ -56,15 +66,38 @@ export const ReleaseCard = ({ post, zoom = true }: ReleaseCardProps) => {
   );
 };
 
-const Card = styled.div<{ $backgroundImage: string }>`
+const Card = styled.div`
   padding-top: 100%;
   height: 0;
   display: flex;
   position: relative;
-  background-image: url("${({ $backgroundImage }) => $backgroundImage}");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  overflow: hidden;
+`;
+
+const Cover = styled.div`
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+`;
+
+const TextContainer = styled.div`
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  transform: translate(0, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  width: 100%;
+  transition: 0.25s ease-out transform;
+  will-change: transform;
+  background-color: ${({ theme }) => theme.colors.card_overlay};
+
+  @media only screen and (max-width: ${(props) =>
+      props.theme.measurements.breakpointMobileNav}px) {
+    padding: 1.5rem;
+  }
 `;
 
 const CardBox = styled(LinkBox)<{ $zoom: boolean }>`
@@ -84,8 +117,9 @@ const CardBox = styled(LinkBox)<{ $zoom: boolean }>`
       6px 6px 0px ${(props) => props.theme.colors.box_shadow},
       3px 3px 0px ${(props) => props.theme.colors.box_shadow};
 
-    > div > div {
-      transform: ${({ $zoom }) => ($zoom === true ? "scale(1.05)" : null)};
+    ${TextContainer} {
+      transform: ${({ $zoom }) =>
+        $zoom === true ? "translate(0, -50%) scale(1.05)" : "translate(0, -50%)"};
     }
   }
 
@@ -93,25 +127,6 @@ const CardBox = styled(LinkBox)<{ $zoom: boolean }>`
     opacity: 1;
     transform: scale(0.98) translate(0px, 0px);
     box-shadow: 0px 0px 0px ${(props) => props.theme.colors.box_shadow};
-  }
-`;
-
-const TextContainer = styled.div`
-  position: absolute;
-  top: 50%;
-  transform: translate(0, -50%);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 2rem;
-  width: 100%;
-  transition: 0.25s ease-out transform;
-  will-change: transform;
-  background-color: ${({ theme }) => theme.colors.card_overlay};
-
-  @media only screen and (max-width: ${(props) =>
-      props.theme.measurements.breakpointMobileNav}px) {
-    padding: 1.5rem;
   }
 `;
 
