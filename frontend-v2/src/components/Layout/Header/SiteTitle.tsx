@@ -23,7 +23,7 @@ export const SiteTitle = () => {
 const TextLogoWrapper = styled.div`
   position: absolute;
 
-  :hover {
+  &:hover {
     h3:first-of-type {
       clip-path: inset(50% 0% 0% 0%);
       font-weight: 100 !important;
@@ -81,7 +81,7 @@ const TextLogoShifted = styled.h3`
 `;
 
 const Container = styled(Flex)`
-  :hover img {
+  &:hover img {
     transform: rotate3d(1, 1, 1, 360deg);
   }
 `;

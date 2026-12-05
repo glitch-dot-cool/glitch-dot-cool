@@ -105,7 +105,7 @@ const StyledButton = styled.button`
   border: none;
   transition: 0.2s ease all;
 
-  :hover {
+  &:hover {
     cursor: pointer;
     background-color: ${(props) => props.theme.colors.scale_2};
     color: ${(props) => props.theme.colors.scale_6};
@@ -120,7 +120,7 @@ const Button = styled(StyledButton)`
   width: 100%;
   border: 1px solid ${({ theme }) => theme.colors.scale_6};
 
-  :hover {
+  &:hover {
     color: ${(props) => props.theme.colors.scale_6};
   }
 `;

@@ -60,7 +60,7 @@ const StyledFooter = styled.footer`
   a {
     font-size: calc(12px + 1vw);
 
-    :hover {
+    &:hover {
       background-color: ${({ theme }) => theme.colors.scale_6};
       color: ${({ theme }) => theme.colors.scale_1};
     }

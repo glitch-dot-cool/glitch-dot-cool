@@ -63,7 +63,7 @@ export const GlobalStyles = createGlobalStyle`
     a {
         text-decoration: none;
 
-        :hover {
+        &:hover {
             transition: none;
             color: ${(props) => props.theme.colors.scale_3};
             ${chromaticAbberation}

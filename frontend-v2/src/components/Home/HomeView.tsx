@@ -69,7 +69,7 @@ export function HomeFallback() {
 }
 
 const PostsContainer = styled.div`
-  :last-child {
+  &:last-child {
     margin-bottom: 2rem;
   }
 

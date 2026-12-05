@@ -83,7 +83,7 @@ const HoverArea = styled.div`
   justify-content: space-around;
   align-items: center;
 
-  :hover {
+  &:hover {
     cursor: pointer;
     opacity: 0.98;
   }

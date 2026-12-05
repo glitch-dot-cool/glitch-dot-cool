@@ -43,7 +43,7 @@ export const StyledLink = styled(NextLink)<{ $dark: boolean }>`
   color: ${(props) =>
     props.$dark ? props.theme.colors.footer_text : props.theme.colors.scale_1};
 
-  :hover {
+  &:hover {
     color: ${(props) => props.theme.colors.scale_3};
     ${chromaticAbberation}
   }

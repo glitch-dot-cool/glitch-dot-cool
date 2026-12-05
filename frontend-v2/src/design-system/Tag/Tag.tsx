@@ -29,7 +29,7 @@ const StyledTag = styled.div`
   padding: 0.5rem 1rem;
   background-color: ${({ theme }) => theme.colors.scale_4};
 
-  :hover {
+  &:hover {
     background-color: ${({ theme }) => theme.colors.scale_6};
   }
 `;

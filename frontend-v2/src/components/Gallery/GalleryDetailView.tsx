@@ -85,7 +85,7 @@ const MediaAnchor = styled.a`
   display: inline-block;
   width: 100%;
 
-  :hover ${GalleryImage} {
+  &:hover ${GalleryImage} {
     opacity: 0.8;
   }
 `;

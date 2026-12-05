@@ -52,7 +52,7 @@ const ProfileAvatar = styled(Avatar)`
     0.15s ease-out transform;
   will-change: opacity, transform;
 
-  :hover {
+  &:hover {
     opacity: 0.9;
     transform: scale(1.05);
     cursor: pointer;

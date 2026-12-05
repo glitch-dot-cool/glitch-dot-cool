@@ -88,6 +88,7 @@ const Card = styled.div<{ $padding?: string; $backgroundImage: string }>`
   background-image: url("${({ $backgroundImage }) => $backgroundImage}");
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
 
   @media only screen and (max-width: ${(props) =>
       props.theme.measurements.breakpointMobileNav}px) {
@@ -105,7 +106,7 @@ const CardLink = styled(Link)<{ $zoom: boolean; $shrink: boolean }>`
     0.1s ease transform box-shadow;
   overflow: hidden;
 
-  :hover {
+  &:hover {
     transform: scale(1.03) translate(-3px, -3px);
     box-shadow:
       9px 9px 0px ${(props) => props.theme.colors.box_shadow},
@@ -117,7 +118,7 @@ const CardLink = styled(Link)<{ $zoom: boolean; $shrink: boolean }>`
     }
   }
 
-  :active {
+  &:active {
     opacity: 1;
     transform: ${({ $shrink }) => $shrink && `scale(0.98) translate(0px, 0px)`};
     box-shadow: 0px 0px 0px ${(props) => props.theme.colors.box_shadow};

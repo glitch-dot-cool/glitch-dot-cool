@@ -26,11 +26,11 @@ const ThemeIcon = styled.div`
     transition: 0.2s ease-out color;
   }
 
-  :hover {
+  &:hover {
     cursor: pointer;
   }
 
-  :hover svg {
+  &:hover svg {
     color: ${({ theme: { colors } }) => colors.scale_3};
   }
 

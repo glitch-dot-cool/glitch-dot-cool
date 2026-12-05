@@ -103,7 +103,7 @@ const Card = styled.div`
   background-color: ${(props) => props.theme.colors.scale_6};
   padding: 2rem;
 
-  :hover {
+  &:hover {
     background-color: ${(props) => props.theme.colors.scale_4};
   }
 

@@ -39,13 +39,13 @@ const Icon = styled(FontAwesomeIcon)<{ $type: TransportChevronType }>`
   will-change: transform;
   color: ${({ theme }) => theme.colors.scale_1};
 
-  :hover {
+  &:hover {
     cursor: pointer;
     transform: scale(1.075);
     opacity: 0.85;
   }
 
-  :active {
+  &:active {
     transform: scale(0.9);
   }
 

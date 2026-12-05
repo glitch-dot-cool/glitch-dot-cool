@@ -42,7 +42,7 @@ const buttonMixin = css`
   box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.2);
   white-space: nowrap;
 
-  :hover {
+  &:hover {
     cursor: pointer;
     transform: translateY(-2px);
     background-color: ${(props) => props.theme.colors.scale_1};
@@ -51,7 +51,7 @@ const buttonMixin = css`
     text-shadow: 0px 0px 1px black;
   }
 
-  :active {
+  &:active {
     transform: translateY(1px);
     box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
   }

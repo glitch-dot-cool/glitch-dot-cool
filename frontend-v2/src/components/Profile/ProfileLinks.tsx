@@ -40,7 +40,7 @@ const StyledLink = styled(ExternalLink)`
   font-size: 13px;
   padding: 0.25rem;
 
-  :hover {
+  &:hover {
     background-color: ${(props) => props.theme.colors.scale_4};
 
     svg path {

@@ -63,6 +63,7 @@ const Card = styled.div<{ $backgroundImage: string }>`
   background-image: url("${({ $backgroundImage }) => $backgroundImage}");
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
 `;
 
 const CardLink = styled(Link)<{ $zoom: boolean }>`
@@ -75,7 +76,7 @@ const CardLink = styled(Link)<{ $zoom: boolean }>`
     0.1s ease transform box-shadow;
   overflow: hidden;
 
-  :hover {
+  &:hover {
     opacity: 0.9;
     transform: scale(1.03) translate(-3px, -3px);
     box-shadow:
@@ -88,7 +89,7 @@ const CardLink = styled(Link)<{ $zoom: boolean }>`
     }
   }
 
-  :active {
+  &:active {
     opacity: 1;
     transform: scale(0.98) translate(0px, 0px);
     box-shadow: 0px 0px 0px ${(props) => props.theme.colors.box_shadow};

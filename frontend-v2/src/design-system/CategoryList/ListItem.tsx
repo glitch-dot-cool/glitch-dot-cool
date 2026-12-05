@@ -20,7 +20,7 @@ export const ListItem = styled(PostRowCard)`
     font-size: 1.5rem;
   }
 
-  :hover {
+  &:hover {
     background: ${({ theme }) => theme.colors.scale_3} !important;
 
     h2:first-of-type,

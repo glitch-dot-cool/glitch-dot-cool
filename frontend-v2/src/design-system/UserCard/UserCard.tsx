@@ -109,7 +109,7 @@ const Card = styled(Link)<{ $size?: string; $color?: string }>`
 const Name = styled.h2`
   color: ${({ theme }) => theme.colors.scale_0} !important;
 
-  :hover {
+  &:hover {
     color: ${({ theme }) => theme.colors.scale_6} !important;
   }
 `;
@@ -139,7 +139,7 @@ const Tooltip = styled.span<{ $isVisible: boolean; $index?: number }>`
   z-index: 2;
   pointer-events: none;
 
-  :hover + div {
+  &:hover + div {
     transform: scale(1.2);
     opacity: 0.9;
   }
@@ -162,7 +162,7 @@ const MicroAvatar = styled(Avatar)`
     0.1s ease-out transform,
     opacity;
 
-  :hover {
+  &:hover {
     transform: scale(1.2);
     opacity: 0.9;
   }

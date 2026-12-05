@@ -69,7 +69,7 @@ const IconsContainer = styled.div`
 const Icon = styled(FontAwesomeIcon)`
   font-size: 2rem;
 
-  :hover {
+  &:hover {
     animation: ${flicker} 0.2s forwards;
   }
 `;

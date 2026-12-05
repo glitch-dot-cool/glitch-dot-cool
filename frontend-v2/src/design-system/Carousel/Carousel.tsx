@@ -173,7 +173,7 @@ const CarouselItem = styled.div<{ $order: number }>`
     0.1s ease opacity,
     0.1s ease box-shadow;
 
-  :hover {
+  &:hover {
     transform: scale(0.95) translate(-5px, -3px);
     box-shadow:
       9px 9px 0px ${(props) => props.theme.colors.box_shadow},
@@ -195,7 +195,7 @@ const Circle = styled.div<{ $index: number; $current: number }>`
   background-color: ${({ theme, $index, $current }) =>
     $index === $current ? theme.colors.scale_1 : theme.colors.scale_3};
 
-  :not(:last-child) {
+  &:not(:last-child) {
     margin-right: 3px;
   }
 `;

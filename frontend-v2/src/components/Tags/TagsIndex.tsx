@@ -65,7 +65,7 @@ const Tag = styled(Link)`
     transition: 0s;
   }
 
-  :hover {
+  &:hover {
     background-color: ${(props) => props.theme.colors.scale_4};
     h2 {
       color: ${(props) => props.theme.colors.scale_6};

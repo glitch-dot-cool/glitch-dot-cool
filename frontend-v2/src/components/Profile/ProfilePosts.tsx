@@ -111,7 +111,7 @@ const Post = styled.div`
   justify-content: space-between;
   align-items: center;
 
-  :hover {
+  &:hover {
     background-color: ${(props) => props.theme.colors.scale_4};
   }
 

@@ -39,7 +39,7 @@ const GalleryThumbnail = styled.img`
   display: block;
   transition: 0.2s ease-out all;
 
-  :hover {
+  &:hover {
     opacity: 0.7;
     transform: scale(1.05);
   }
@@ -50,7 +50,7 @@ const ThumbnailContainer = styled.div`
   box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
   transition: 0.2s ease-out all;
 
-  :hover {
+  &:hover {
     box-shadow: 0px 3px 7px rgba(0, 0, 0, 0.3);
   }
 `;

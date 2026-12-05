@@ -36,7 +36,7 @@ export const StyledLink = styled.a<{ $dark: boolean }>`
     props.$dark ? props.theme.colors.scale_5 : props.theme.colors.scale_1};
   transition: 0.2s ease all;
 
-  :hover {
+  &:hover {
     color: ${(props) =>
       props.$dark ? props.theme.colors.scale_3 : props.theme.colors.scale_2};
   }

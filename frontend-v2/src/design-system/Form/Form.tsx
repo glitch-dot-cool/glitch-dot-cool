@@ -74,12 +74,12 @@ export const FormInput = styled.input`
   border: none;
   font-size: 2.4rem;
 
-  :focus {
+  &:focus {
     outline: none;
     border-bottom: 3px solid ${(props) => props.theme.colors.valid};
   }
 
-  :focus:invalid {
+  &:focus:invalid {
     outline: none;
     border-bottom: 3px solid ${(props) => props.theme.colors.invalid};
   }
@@ -91,19 +91,19 @@ export const FormTextArea = styled.textarea`
   font-size: 2rem;
   resize: none;
 
-  :focus {
+  &:focus {
     outline: none;
     border-bottom: 3px solid ${(props) => props.theme.colors.valid};
   }
 
-  :focus:invalid {
+  &:focus:invalid {
     outline: none;
     border-bottom: 3px solid ${(props) => props.theme.colors.invalid};
   }
 `;
 
 const FormGroup = styled.div`
-  :not(:last-child) {
+  &:not(:last-child) {
     margin-bottom: 2rem;
   }
 `;
