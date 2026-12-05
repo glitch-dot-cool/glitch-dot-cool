@@ -126,10 +126,11 @@ export async function cmsFetchAllPages<
   let page = 1;
   let pageCount = 1;
 
+  // Keep pageSize constant across pages. Shrinking it for a final partial page
+  // changes Strapi offsets (page 2 @ size 20 ≠ page 2 @ size 100) and duplicates
+  // earlier items — which surfaces as React "two children with the same key".
   while (page <= pageCount) {
-    const remaining =
-      limit != null ? Math.max(limit - items.length, 0) : pageSize;
-    if (limit != null && remaining === 0) {
+    if (limit != null && items.length >= limit) {
       break;
     }
 
@@ -142,18 +143,13 @@ export async function cmsFetchAllPages<
       query: {
         ...query,
         "pagination[page]": page,
-        "pagination[pageSize]":
-          limit != null ? Math.min(pageSize, remaining) : pageSize,
+        "pagination[pageSize]": pageSize,
       },
     });
 
     items.push(...(response.data as v.InferOutput<TSchema>["data"]));
     pageCount = response.meta?.pagination?.pageCount ?? 1;
     page += 1;
-
-    if (limit != null && items.length >= limit) {
-      break;
-    }
   }
 
   return limit != null ? items.slice(0, limit) : items;

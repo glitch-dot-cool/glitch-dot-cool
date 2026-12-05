@@ -156,4 +156,48 @@ describe("cmsFetchAllPages", () => {
     expect(fetchImpl).toHaveBeenCalledOnce();
     expect(items).toHaveLength(2);
   });
+
+  it("keeps pageSize constant when limit spans multiple pages", async () => {
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          data: Array.from({ length: 100 }, (_, i) => ({ id: i + 1 })),
+          meta: {
+            pagination: { page: 1, pageSize: 100, pageCount: 2, total: 120 },
+          },
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          data: Array.from({ length: 20 }, (_, i) => ({ id: 100 + i + 1 })),
+          meta: {
+            pagination: { page: 2, pageSize: 100, pageCount: 2, total: 120 },
+          },
+        }),
+      });
+
+    const items = await cmsFetchAllPages({
+      path: "/api/posts",
+      schema: EmptyDataSchema,
+      env: { STRAPI_URL: "https://cms.example.com" },
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+      pageSize: 100,
+      limit: 120,
+    });
+
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect(String(fetchImpl.mock.calls[0]?.[0])).toContain(
+      "pagination%5BpageSize%5D=100",
+    );
+    expect(String(fetchImpl.mock.calls[1]?.[0])).toContain(
+      "pagination%5BpageSize%5D=100",
+    );
+    expect(items).toHaveLength(120);
+    expect(new Set(items.map((item) => (item as { id: number }).id)).size).toBe(
+      120,
+    );
+  });
 });
