@@ -3,6 +3,8 @@ import * as v from "valibot";
 import { getStrapiBaseUrl, type CmsEnv } from "./config";
 import { parseCms } from "./parse";
 
+export const CMS_PAGE_SIZE = 100;
+
 export type CmsFetchOptions<TSchema extends v.GenericSchema = v.GenericSchema> =
   {
     path: string;
@@ -14,6 +16,13 @@ export type CmsFetchOptions<TSchema extends v.GenericSchema = v.GenericSchema> =
     /** Inject fetch for tests. */
     fetchImpl?: typeof fetch;
   };
+
+export type CmsFetchAllPagesOptions<
+  TSchema extends v.GenericSchema = v.GenericSchema,
+> = CmsFetchOptions<TSchema> & {
+  pageSize?: number;
+  limit?: number;
+};
 
 export class CmsFetchError extends Error {
   readonly status: number;
@@ -66,6 +75,7 @@ export async function cmsFetch<const TSchema extends v.GenericSchema>({
 
   const response = await fetchImpl(url, {
     ...init,
+    cache: init?.cache ?? "force-cache",
     headers: {
       Accept: "application/json",
       ...(init?.headers ?? {}),
@@ -82,4 +92,69 @@ export async function cmsFetch<const TSchema extends v.GenericSchema>({
 
   const json: unknown = await response.json();
   return parseCms(schema, json, `cmsFetch ${path}`);
+}
+
+type StrapiListLike<TItem> = {
+  data: TItem[];
+  meta?: {
+    pagination?: {
+      page: number;
+      pageSize: number;
+      pageCount: number;
+      total: number;
+    };
+  };
+};
+
+/**
+ * Walk Strapi list pagination until all pages (or `limit`) are collected.
+ * Required for generateStaticParams and index routes against large collections.
+ */
+export async function cmsFetchAllPages<
+  const TSchema extends v.GenericSchema<unknown, StrapiListLike<unknown>>,
+>({
+  path,
+  schema,
+  query,
+  init,
+  env = process.env,
+  fetchImpl = fetch,
+  pageSize = CMS_PAGE_SIZE,
+  limit,
+}: CmsFetchAllPagesOptions<TSchema>): Promise<v.InferOutput<TSchema>["data"]> {
+  const items: v.InferOutput<TSchema>["data"] = [];
+  let page = 1;
+  let pageCount = 1;
+
+  while (page <= pageCount) {
+    const remaining =
+      limit != null ? Math.max(limit - items.length, 0) : pageSize;
+    if (limit != null && remaining === 0) {
+      break;
+    }
+
+    const response = await cmsFetch({
+      path,
+      schema,
+      init,
+      env,
+      fetchImpl,
+      query: {
+        ...query,
+        "pagination[page]": page,
+        "pagination[pageSize]":
+          limit != null ? Math.min(pageSize, remaining) : pageSize,
+      },
+    });
+
+    items.push(...(response.data as v.InferOutput<TSchema>["data"]));
+    pageCount = response.meta?.pagination?.pageCount ?? 1;
+    page += 1;
+
+    if (limit != null && items.length >= limit) {
+      break;
+    }
+  }
+
+  return limit != null ? items.slice(0, limit) : items;
 }

@@ -2,7 +2,7 @@ import { POST_TYPE } from "@/lib/postType";
 import { slugify } from "@/utils/slugify";
 
 import { shouldUseFixtures, type CmsEnv } from "../config";
-import { cmsFetch } from "../fetch";
+import { cmsFetch, cmsFetchAllPages } from "../fetch";
 import { fixturePosts, toSummary } from "../fixtures";
 import { mapStrapiMedia } from "../media";
 import { parseCms } from "../parse";
@@ -101,18 +101,16 @@ export async function listPosts(
   if (options.skipFrontpage === false) {
     query["filters[skip_frontpage][$eq]"] = false;
   }
-  if (options.limit != null) {
-    query["pagination[pageSize]"] = options.limit;
-  }
 
-  const response = await cmsFetch({
+  const docs = await cmsFetchAllPages({
     path: `/api/posts?${POST_POPULATE}`,
     schema: StrapiPostListResponseSchema,
     query,
     env,
+    limit: options.limit,
   });
 
-  const summaries = response.data.map((doc) => toSummary(mapPostDoc(doc, env)));
+  const summaries = docs.map((doc) => toSummary(mapPostDoc(doc, env)));
   return parseCms(PostSummaryListSchema, summaries, "listPosts live");
 }
 

@@ -2,8 +2,9 @@ import { POST_TYPE } from "@/lib/postType";
 import { slugify } from "@/utils/slugify";
 
 import { shouldUseFixtures, type CmsEnv } from "../config";
-import { cmsFetch } from "../fetch";
+import { cmsFetch, cmsFetchAllPages } from "../fetch";
 import { fixtureTags } from "../fixtures";
+import { mapStrapiMedia } from "../media";
 import { parseCms } from "../parse";
 import {
   CmsTagListSchema,
@@ -23,6 +24,7 @@ const TAG_POPULATE =
 
 function mapPostRef(
   post: NonNullable<StrapiTagDoc["posts"]>[number],
+  env?: CmsEnv,
 ): PostSummary {
   return parseCms(
     PostSummarySchema,
@@ -32,20 +34,30 @@ function mapPostRef(
       slug: post.slug ?? "",
       type: post.type ?? POST_TYPE.blog,
       published_date: post.published_date ?? "",
-      authors: [],
-      thumbnail: null,
+      authors: (post.authors ?? []).map((author) => ({
+        id: String(author.documentId ?? author.id ?? ""),
+        author_name: author.author_name ?? "",
+        avatar: mapStrapiMedia(author.avatar, {
+          alt: author.author_name,
+          env,
+        }),
+      })),
+      thumbnail: mapStrapiMedia(post.thumbnail, {
+        alt: post.title,
+        env,
+      }),
     },
     "mapTagPostRef",
   );
 }
 
-function mapTagDoc(doc: StrapiTagDoc): TagDetail {
+function mapTagDoc(doc: StrapiTagDoc, env?: CmsEnv): TagDetail {
   return parseCms(
     TagDetailSchema,
     {
       id: String(doc.documentId ?? doc.id ?? ""),
       tag: doc.tag ?? "",
-      posts: (doc.posts ?? []).map(mapPostRef),
+      posts: (doc.posts ?? []).map((post) => mapPostRef(post, env)),
     },
     "mapTagDoc",
   );
@@ -57,13 +69,13 @@ export async function listTags(env: CmsEnv = process.env): Promise<CmsTag[]> {
     return parseCms(CmsTagListSchema, tags, "listTags fixtures");
   }
 
-  const response = await cmsFetch({
+  const docs = await cmsFetchAllPages({
     path: "/api/tags",
     schema: StrapiTagListResponseSchema,
     env,
   });
 
-  const tags = response.data.map((doc) =>
+  const tags = docs.map((doc) =>
     parseCms(
       CmsTagSchema,
       {
@@ -100,7 +112,7 @@ export async function getTagByName(
   });
 
   const doc = response.data[0];
-  return doc ? mapTagDoc(doc) : null;
+  return doc ? mapTagDoc(doc, env) : null;
 }
 
 export async function getTagById(
@@ -120,7 +132,7 @@ export async function getTagById(
     env,
   });
 
-  return response.data ? mapTagDoc(response.data) : null;
+  return response.data ? mapTagDoc(response.data, env) : null;
 }
 
 export async function getTagBySlug(

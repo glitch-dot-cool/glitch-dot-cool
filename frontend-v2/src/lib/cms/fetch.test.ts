@@ -1,11 +1,23 @@
 import * as v from "valibot";
 import { describe, expect, it, vi } from "vitest";
 
-import { CmsFetchError, cmsFetch } from "./fetch";
+import { CmsFetchError, cmsFetch, cmsFetchAllPages } from "./fetch";
 import { CmsValidationError } from "./parse";
 
 const EmptyDataSchema = v.object({
   data: v.array(v.unknown()),
+  meta: v.optional(
+    v.object({
+      pagination: v.optional(
+        v.object({
+          page: v.number(),
+          pageSize: v.number(),
+          pageCount: v.number(),
+          total: v.number(),
+        }),
+      ),
+    }),
+  ),
 });
 
 describe("cmsFetch", () => {
@@ -77,5 +89,71 @@ describe("cmsFetch", () => {
         fetchImpl: fetchImpl as unknown as typeof fetch,
       }),
     ).rejects.toBeInstanceOf(CmsValidationError);
+  });
+});
+
+describe("cmsFetchAllPages", () => {
+  it("walks pagination until pageCount is exhausted", async () => {
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          data: [{ id: 1 }],
+          meta: {
+            pagination: { page: 1, pageSize: 1, pageCount: 2, total: 2 },
+          },
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          data: [{ id: 2 }],
+          meta: {
+            pagination: { page: 2, pageSize: 1, pageCount: 2, total: 2 },
+          },
+        }),
+      });
+
+    const items = await cmsFetchAllPages({
+      path: "/api/tags",
+      schema: EmptyDataSchema,
+      env: { STRAPI_URL: "https://cms.example.com" },
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+      pageSize: 1,
+    });
+
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect(items).toEqual([{ id: 1 }, { id: 2 }]);
+    expect(String(fetchImpl.mock.calls[0]?.[0])).toContain(
+      "pagination%5Bpage%5D=1",
+    );
+    expect(String(fetchImpl.mock.calls[1]?.[0])).toContain(
+      "pagination%5Bpage%5D=2",
+    );
+  });
+
+  it("stops early when limit is reached", async () => {
+    const fetchImpl = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        data: [{ id: 1 }, { id: 2 }],
+        meta: {
+          pagination: { page: 1, pageSize: 2, pageCount: 5, total: 10 },
+        },
+      }),
+    });
+
+    const items = await cmsFetchAllPages({
+      path: "/api/posts",
+      schema: EmptyDataSchema,
+      env: { STRAPI_URL: "https://cms.example.com" },
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+      pageSize: 100,
+      limit: 2,
+    });
+
+    expect(fetchImpl).toHaveBeenCalledOnce();
+    expect(items).toHaveLength(2);
   });
 });

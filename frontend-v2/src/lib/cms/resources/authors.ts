@@ -4,7 +4,7 @@ import { POST_TYPE } from "@/lib/postType";
 import { slugify } from "@/utils/slugify";
 
 import { shouldUseFixtures, type CmsEnv } from "../config";
-import { cmsFetch } from "../fetch";
+import { cmsFetch, cmsFetchAllPages } from "../fetch";
 import { fixtureAuthors } from "../fixtures";
 import { mapStrapiMedia } from "../media";
 import { parseCms } from "../parse";
@@ -99,13 +99,13 @@ export async function listAuthors(
     );
   }
 
-  const response = await cmsFetch({
+  const docs = await cmsFetchAllPages({
     path: `/api/authors?${AUTHOR_POPULATE}`,
     schema: StrapiAuthorListResponseSchema,
     env,
   });
 
-  const summaries = response.data.map((doc) => {
+  const summaries = docs.map((doc) => {
     const detail = mapAuthorDoc(doc, env);
     return {
       id: detail.id,
@@ -127,13 +127,13 @@ export async function listAuthorDetails(
     );
   }
 
-  const response = await cmsFetch({
+  const docs = await cmsFetchAllPages({
     path: `/api/authors?${AUTHOR_POPULATE}`,
     schema: StrapiAuthorListResponseSchema,
     env,
   });
 
-  return response.data.map((doc) => mapAuthorDoc(doc, env));
+  return docs.map((doc) => mapAuthorDoc(doc, env));
 }
 
 export async function getAuthorBySlug(

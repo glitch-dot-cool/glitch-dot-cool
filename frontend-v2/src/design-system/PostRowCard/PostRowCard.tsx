@@ -42,7 +42,17 @@ const setUrl = (post: PostRowCardPost, name?: string): string => {
   }
 };
 
-const randomDegree = () => `${Math.floor(Math.random() * 360)}deg`;
+/** Deterministic angles so Cache Components can prerender without Math.random(). */
+function placeholderAngles(seed: string): [string, string, string] {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i += 1) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  const a = hash % 360;
+  const b = (hash >>> 8) % 360;
+  const c = (hash >>> 16) % 360;
+  return [`${a}deg`, `${b}deg`, `${c}deg`];
+}
 
 export const PostRowCard = memo(function PostRowCard({
   post,
@@ -66,7 +76,7 @@ export const PostRowCard = memo(function PostRowCard({
             />
           ) : (
             <PlaceholderImage
-              $gradientAngles={[randomDegree(), randomDegree(), randomDegree()]}
+              $gradientAngles={placeholderAngles(post.title)}
             />
           )}
           <Subcontainer>

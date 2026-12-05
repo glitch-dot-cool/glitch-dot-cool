@@ -146,6 +146,9 @@ export const StrapiPostRefSchema = v.looseObject({
   slug: v.optional(v.string()),
   type: v.optional(PostTypeSchema),
   published_date: v.optional(v.string()),
+  // Present when tags/authors populate nested post relations.
+  authors: v.optional(v.array(StrapiAuthorRefSchema)),
+  thumbnail: v.optional(StrapiMediaSchema),
 });
 
 export const StrapiPostDocSchema = v.looseObject({

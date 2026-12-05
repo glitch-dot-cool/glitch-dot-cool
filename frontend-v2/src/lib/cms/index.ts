@@ -9,7 +9,14 @@ export {
   type CmsEnv,
   type CmsMode,
 } from "./config";
-export { CmsFetchError, cmsFetch, type CmsFetchOptions } from "./fetch";
+export {
+  CMS_PAGE_SIZE,
+  CmsFetchError,
+  cmsFetch,
+  cmsFetchAllPages,
+  type CmsFetchAllPagesOptions,
+  type CmsFetchOptions,
+} from "./fetch";
 export { mapStrapiMedia, type StrapiMedia } from "./media";
 export { CmsValidationError, parseCms } from "./parse";
 export {
