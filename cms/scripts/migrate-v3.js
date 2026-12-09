@@ -27,16 +27,6 @@ const BACKUP_DB = path.join(CMS_ROOT, ".tmp", "data.db.pre-migrate");
 const UPLOADS_DIR = path.join(CMS_ROOT, "public", "uploads");
 
 const POST_TYPES = new Set(["blog", "project", "release", "community"]);
-const PUBLIC_ACTIONS = [
-  "api::post.post.find",
-  "api::post.post.findOne",
-  "api::author.author.find",
-  "api::author.author.findOne",
-  "api::tag.tag.find",
-  "api::tag.tag.findOne",
-  "plugin::users-permissions.user.me",
-];
-
 const linksSchema = require("../src/components/links/links.json");
 const linkUrlPattern = new RegExp(linksSchema.attributes.url.regex);
 
@@ -645,30 +635,6 @@ async function importPosts(app, source, fileIds, authorIds, tagIds) {
   }
 }
 
-async function enablePublicRead(app) {
-  const publicRole = await app.db
-    .query("plugin::users-permissions.role")
-    .findOne({
-      where: { type: "public" },
-    });
-  if (!publicRole)
-    throw new Error("Public role was not found in the Strapi 5 database");
-
-  for (const action of PUBLIC_ACTIONS) {
-    const existing = await app.db
-      .query("plugin::users-permissions.permission")
-      .findOne({
-        where: { action, role: publicRole.id },
-      });
-    if (!existing) {
-      await app.db.query("plugin::users-permissions.permission").create({
-        data: { action, role: publicRole.id },
-      });
-    }
-  }
-  console.log(`Public read permissions ${PUBLIC_ACTIONS.length}`);
-}
-
 async function countWhere(app, table, build) {
   const query = app.db.connection(table);
   build(query);
@@ -883,7 +849,7 @@ async function main() {
     const tagIds = await importTags(app, source);
     const authorIds = await importAuthors(app, source, fileIds, userIds);
     await importPosts(app, source, fileIds, authorIds, tagIds);
-    await enablePublicRead(app);
+    // Do not grant Public Content API find — use API tokens instead.
     await verify(app, source);
     console.log("Migration finished.");
   } finally {
