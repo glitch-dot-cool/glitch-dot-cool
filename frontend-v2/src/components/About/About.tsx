@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import styled from "styled-components";
 
 import { CmsImage } from "@/components/CmsImage/CmsImage";
@@ -13,28 +13,25 @@ export type AboutProps = {
   images: readonly [ImageAsset, ImageAsset, ImageAsset, ImageAsset];
 };
 
-// Smooths out the initial jerkiness caused by mouse coords being
-// initialized to null/0 by assuming the user clicked "about" in the nav
-// and seeding coords near that screen ratio.
-const setInitialCoords = (): HoverLinkCoords => {
-  if (typeof window !== "undefined") {
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    const X_RATIO = 0.547;
-    const Y_RATIO = 0.074;
-
-    return {
-      x: width * X_RATIO,
-      y: height * Y_RATIO,
-    };
-  }
-
-  // hardcoded values for 1080p
-  return {
-    x: 1050,
-    y: 70,
-  };
+// Same seed on the server and the first client render. Window size is applied
+// after hydration so the about-nav screen ratio can still avoid a jump from 0,0.
+const INITIAL_COORDS: HoverLinkCoords = {
+  x: 1050,
+  y: 70,
 };
+
+const ABOUT_NAV_X_RATIO = 0.547;
+const ABOUT_NAV_Y_RATIO = 0.074;
+
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+function coordsForViewport(width: number, height: number): HoverLinkCoords {
+  return {
+    x: width * ABOUT_NAV_X_RATIO,
+    y: height * ABOUT_NAV_Y_RATIO,
+  };
+}
 
 const throttle = <T extends unknown[]>(
   callback: (...args: T) => void,
@@ -54,7 +51,11 @@ const throttle = <T extends unknown[]>(
 };
 
 export const About = ({ images }: AboutProps) => {
-  const [coords, setCoords] = useState<HoverLinkCoords>(setInitialCoords);
+  const [coords, setCoords] = useState<HoverLinkCoords>(INITIAL_COORDS);
+
+  useIsomorphicLayoutEffect(() => {
+    setCoords(coordsForViewport(window.innerWidth, window.innerHeight));
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
