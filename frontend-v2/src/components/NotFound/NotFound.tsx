@@ -39,8 +39,8 @@ const Glitchy = styled.h1`
   position: relative;
   color: rgba(0, 0, 0, 0);
 
-  :before,
-  :after {
+  &::before,
+  &::after {
     content: attr(data-text);
     position: absolute;
     top: 0;
@@ -50,13 +50,13 @@ const Glitchy = styled.h1`
     background: black;
   }
 
-  :before {
+  &::before {
     left: 3px;
     text-shadow: 3px 0 ${(props) => props.theme.colors.valid};
     animation: ${noise1} 0.35s infinite linear alternate-reverse;
   }
 
-  :after {
+  &::after {
     left: -3px;
     text-shadow: -3px 0 ${(props) => props.theme.colors.invalid};
     animation: ${noise2} 0.55s infinite linear alternate-reverse;
