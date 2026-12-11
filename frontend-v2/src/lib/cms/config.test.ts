@@ -77,6 +77,15 @@ describe("getStrapiMediaBaseUrl", () => {
     ).toBe("https://cms.example.com");
   });
 
+  it("prefers the public media origin shared with the browser", () => {
+    expect(
+      getStrapiMediaBaseUrl({
+        NEXT_PUBLIC_STRAPI_MEDIA_URL: "http://localhost:1337/",
+        STRAPI_URL: "http://127.0.0.1:1337",
+      }),
+    ).toBe("http://localhost:1337");
+  });
+
   it("falls back to production API host in production", () => {
     expect(getStrapiMediaBaseUrl({ NODE_ENV: "production" })).toBe(
       "https://api.glitch.cool",

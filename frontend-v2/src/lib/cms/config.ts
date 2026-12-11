@@ -64,9 +64,21 @@ export function isSiteLocalMediaPath(path: string): boolean {
 
 /**
  * Base URL for CMS-hosted media (`/uploads/...`).
- * Prefer configured env; otherwise match legacy markdown host selection.
+ * Prefer the public media origin so SSR and hydration resolve the same host.
+ * `STRAPI_URL` is server-only, so Client Components cannot read it in the browser.
+ * Otherwise match legacy markdown host selection.
  */
 export function getStrapiMediaBaseUrl(env: CmsEnv = process.env): string {
+  const publicMediaUrl = (
+    env.NEXT_PUBLIC_STRAPI_MEDIA_URL?.trim() ||
+    (env === process.env
+      ? process.env.NEXT_PUBLIC_STRAPI_MEDIA_URL?.trim() || ""
+      : "")
+  ).replace(/\/+$/, "");
+  if (publicMediaUrl) {
+    return publicMediaUrl;
+  }
+
   const configured = getStrapiBaseUrl(env);
   if (configured) {
     return configured;

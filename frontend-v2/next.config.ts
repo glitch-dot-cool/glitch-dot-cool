@@ -12,7 +12,17 @@ const strapiOrigin = (() => {
   }
 })();
 
+/** Same CMS media origin on the server and in the browser bundle. */
+const strapiMediaUrl = (
+  process.env.NEXT_PUBLIC_STRAPI_URL?.trim() ||
+  process.env.STRAPI_URL?.trim() ||
+  ""
+).replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_STRAPI_MEDIA_URL: strapiMediaUrl,
+  },
   cacheComponents: true,
   partialPrefetching: true,
   compiler: {

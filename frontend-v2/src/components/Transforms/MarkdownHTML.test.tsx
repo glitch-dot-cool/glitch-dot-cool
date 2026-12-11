@@ -56,6 +56,21 @@ describe("MarkdownHTML", () => {
     expect(container.querySelector("code")).toHaveTextContent("const x = 1;");
   });
 
+  it("renders raw iframes without fallback children", () => {
+    const { container } = renderMarkdown(
+      '<iframe src="https://bandcamp.com/EmbeddedPlayer/album=1" title="player"><a href="https://example.com">fallback</a></iframe>',
+    );
+
+    const iframe = container.querySelector("iframe");
+    expect(iframe).toBeTruthy();
+    expect(iframe).toHaveAttribute(
+      "src",
+      "https://bandcamp.com/EmbeddedPlayer/album=1",
+    );
+    expect(iframe?.textContent).toBe("");
+    expect(iframe?.querySelector("a")).toBeNull();
+  });
+
   it("renders images through Media with resolved src", () => {
     renderMarkdown("![alt text](/uploads/photo.jpg)");
 

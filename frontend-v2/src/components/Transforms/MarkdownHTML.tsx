@@ -42,6 +42,11 @@ const markdownComponents: Components = {
       {children}
     </a>
   ),
+  // Iframe fallback markup is RAWTEXT in the browser, so entity-encoded
+  // children hydrate differently from the React text. Embeds do not need it.
+  iframe: ({ node: _node, children: _children, ...props }) => (
+    <iframe {...props} />
+  ),
 };
 
 export const MarkdownHTML = ({ source }: MarkdownHTMLProps) => {
