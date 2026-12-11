@@ -43,6 +43,42 @@ describe("cmsFetch", () => {
     expect(result).toEqual({ data: [] });
   });
 
+  it("sends Authorization Bearer when STRAPI_API_TOKEN is set", async () => {
+    const fetchImpl = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ data: [] }),
+    });
+
+    await cmsFetch({
+      path: "/api/tags",
+      schema: EmptyDataSchema,
+      env: {
+        CMS_MODE: "live",
+        STRAPI_URL: "https://cms.example.com",
+        STRAPI_API_TOKEN: "test-token",
+      },
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+    });
+
+    const init = fetchImpl.mock.calls[0]?.[1] as RequestInit;
+    const headers = new Headers(init.headers);
+    expect(headers.get("Authorization")).toBe("Bearer test-token");
+  });
+
+  it("requires STRAPI_API_TOKEN when CMS_MODE=live", async () => {
+    await expect(
+      cmsFetch({
+        path: "/api/posts",
+        schema: EmptyDataSchema,
+        env: { CMS_MODE: "live", STRAPI_URL: "https://cms.example.com" },
+        fetchImpl: vi.fn() as unknown as typeof fetch,
+      }),
+    ).rejects.toMatchObject({
+      name: "CmsFetchError",
+      message: expect.stringContaining("STRAPI_API_TOKEN"),
+    });
+  });
+
   it("throws when base URL is missing", async () => {
     await expect(
       cmsFetch({

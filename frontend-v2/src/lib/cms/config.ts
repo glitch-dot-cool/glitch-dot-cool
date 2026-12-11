@@ -28,6 +28,14 @@ export function getStrapiBaseUrl(env: CmsEnv = process.env): string {
   return raw.replace(/\/+$/, "");
 }
 
+/**
+ * Server-only Strapi Content API token (`Authorization: Bearer …`).
+ * Never expose via `NEXT_PUBLIC_*` — Public role has no content finds.
+ */
+export function getStrapiApiToken(env: CmsEnv = process.env): string {
+  return env.STRAPI_API_TOKEN?.trim() || "";
+}
+
 export function getCmsMode(env: CmsEnv = process.env): CmsMode {
   const explicit = env.CMS_MODE?.trim().toLowerCase();
   if (explicit === "live") {

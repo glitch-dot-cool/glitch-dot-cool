@@ -1,6 +1,11 @@
 import * as v from "valibot";
 
-import { getStrapiBaseUrl, type CmsEnv } from "./config";
+import {
+  getCmsMode,
+  getStrapiApiToken,
+  getStrapiBaseUrl,
+  type CmsEnv,
+} from "./config";
 import { parseCms } from "./parse";
 
 export const CMS_PAGE_SIZE = 100;
@@ -63,6 +68,18 @@ function buildUrl(
   return url.toString();
 }
 
+function buildHeaders(init: RequestInit | undefined, env: CmsEnv): HeadersInit {
+  const token = getStrapiApiToken(env);
+  const headers = new Headers(init?.headers);
+  if (!headers.has("Accept")) {
+    headers.set("Accept", "application/json");
+  }
+  if (token && !headers.has("Authorization")) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
+  return headers;
+}
+
 export async function cmsFetch<const TSchema extends v.GenericSchema>({
   path,
   schema,
@@ -73,13 +90,18 @@ export async function cmsFetch<const TSchema extends v.GenericSchema>({
 }: CmsFetchOptions<TSchema>): Promise<v.InferOutput<TSchema>> {
   const url = buildUrl(path, query, env);
 
+  if (getCmsMode(env) === "live" && !getStrapiApiToken(env)) {
+    throw new CmsFetchError(
+      "STRAPI_API_TOKEN is not set (required when CMS_MODE=live)",
+      0,
+      path,
+    );
+  }
+
   const response = await fetchImpl(url, {
     ...init,
     cache: init?.cache ?? "force-cache",
-    headers: {
-      Accept: "application/json",
-      ...(init?.headers ?? {}),
-    },
+    headers: buildHeaders(init, env),
   });
 
   if (!response.ok) {

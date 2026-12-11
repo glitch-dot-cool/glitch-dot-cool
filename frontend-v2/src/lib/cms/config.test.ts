@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   defaultLocalStrapiUrl,
   getCmsMode,
+  getStrapiApiToken,
   getStrapiBaseUrl,
   getStrapiMediaBaseUrl,
   resolveMediaUrl,
@@ -27,6 +28,18 @@ describe("getStrapiBaseUrl", () => {
     expect(
       getStrapiBaseUrl({ NEXT_PUBLIC_STRAPI_URL: "http://127.0.0.1:1337" }),
     ).toBe("http://127.0.0.1:1337");
+  });
+});
+
+describe("getStrapiApiToken", () => {
+  it("returns empty when unset", () => {
+    expect(getStrapiApiToken({})).toBe("");
+  });
+
+  it("trims the token value", () => {
+    expect(getStrapiApiToken({ STRAPI_API_TOKEN: "  secret  " })).toBe(
+      "secret",
+    );
   });
 });
 

@@ -68,6 +68,7 @@ describe("listPosts (live path)", () => {
     const env = {
       CMS_MODE: "live",
       STRAPI_URL: "https://cms.example.com",
+      STRAPI_API_TOKEN: "test-token",
     };
 
     const originalFetch = globalThis.fetch;
@@ -78,6 +79,10 @@ describe("listPosts (live path)", () => {
       expect(fetchImpl).toHaveBeenCalled();
       const calledUrl = String(fetchImpl.mock.calls[0]?.[0]);
       expect(calledUrl).toContain("https://cms.example.com/api/posts");
+      const headers = new Headers(
+        (fetchImpl.mock.calls[0]?.[1] as RequestInit).headers,
+      );
+      expect(headers.get("Authorization")).toBe("Bearer test-token");
       expect(posts).toHaveLength(1);
       expect(posts[0]).toMatchObject({
         id: "live-1",
@@ -101,6 +106,7 @@ describe("listPosts (live path)", () => {
     const env = {
       CMS_MODE: "live",
       STRAPI_URL: "https://cms.example.com",
+      STRAPI_API_TOKEN: "test-token",
     };
 
     const originalFetch = globalThis.fetch;
