@@ -21,6 +21,12 @@ export {
 export { mapStrapiMedia, type StrapiMedia } from "./media";
 export { CmsValidationError, parseCms } from "./parse";
 export {
+  CMS_CACHE_TAG,
+  isCmsPreviewEnabled,
+  safePreviewPath,
+  secretsMatch,
+} from "./preview";
+export {
   getAuthorById,
   getAuthorByName,
   getAuthorBySlug,

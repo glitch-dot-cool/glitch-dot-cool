@@ -7,6 +7,7 @@ import {
   type CmsEnv,
 } from "./config";
 import { parseCms } from "./parse";
+import { CMS_CACHE_TAG, isCmsPreviewEnabled } from "./preview";
 
 export const CMS_PAGE_SIZE = 100;
 
@@ -88,8 +89,6 @@ export async function cmsFetch<const TSchema extends v.GenericSchema>({
   env = process.env,
   fetchImpl = fetch,
 }: CmsFetchOptions<TSchema>): Promise<v.InferOutput<TSchema>> {
-  const url = buildUrl(path, query, env);
-
   if (getCmsMode(env) === "live" && !getStrapiApiToken(env)) {
     throw new CmsFetchError(
       "STRAPI_API_TOKEN is not set (required when CMS_MODE=live)",
@@ -98,9 +97,18 @@ export async function cmsFetch<const TSchema extends v.GenericSchema>({
     );
   }
 
+  const preview = await isCmsPreviewEnabled();
+  const effectiveQuery = { ...query };
+  if (preview && effectiveQuery.status == null) {
+    effectiveQuery.status = "draft";
+  }
+
+  const url = buildUrl(path, effectiveQuery, env);
+
   const response = await fetchImpl(url, {
     ...init,
-    cache: init?.cache ?? "force-cache",
+    cache: init?.cache ?? (preview ? "no-store" : "force-cache"),
+    ...(preview ? {} : { next: { tags: [CMS_CACHE_TAG] } }),
     headers: buildHeaders(init, env),
   });
 

@@ -1,5 +1,11 @@
 import * as v from "valibot";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const draftState = { isEnabled: false };
+
+vi.mock("next/headers", () => ({
+  draftMode: async () => draftState,
+}));
 
 import { CmsFetchError, cmsFetch, cmsFetchAllPages } from "./fetch";
 import { CmsValidationError } from "./parse";
@@ -21,6 +27,34 @@ const EmptyDataSchema = v.object({
 });
 
 describe("cmsFetch", () => {
+  beforeEach(() => {
+    draftState.isEnabled = false;
+  });
+
+  it("requests draft status and skips cache while preview is on", async () => {
+    draftState.isEnabled = true;
+    const fetchImpl = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ data: [] }),
+    });
+
+    await cmsFetch({
+      path: "/api/posts",
+      schema: EmptyDataSchema,
+      env: {
+        CMS_MODE: "live",
+        STRAPI_URL: "https://cms.example.com",
+        STRAPI_API_TOKEN: "test-token",
+      },
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+    });
+
+    const url = String(fetchImpl.mock.calls[0]?.[0]);
+    expect(url).toContain("status=draft");
+    const init = fetchImpl.mock.calls[0]?.[1] as RequestInit;
+    expect(init.cache).toBe("no-store");
+  });
+
   it("builds a URL from base + path + query and validates JSON", async () => {
     const fetchImpl = vi.fn().mockResolvedValue({
       ok: true,

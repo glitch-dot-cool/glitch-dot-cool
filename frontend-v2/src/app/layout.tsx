@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 
 import { SITE_METADATA } from "@/components/Layout/siteMetadata";
+import { PreviewBanner } from "@/components/Preview/PreviewBanner";
 
 import { roboto, robotoMono } from "./fonts";
 import { AppProviders } from "./providers";
@@ -52,6 +54,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#191919" />
       </head>
       <body>
+        <Suspense fallback={null}>
+          <PreviewBanner />
+        </Suspense>
         <AppProviders>{children}</AppProviders>
       </body>
     </html>
