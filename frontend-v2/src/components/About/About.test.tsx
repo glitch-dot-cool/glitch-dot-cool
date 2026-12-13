@@ -1,11 +1,11 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { ThemeProvider } from "styled-components";
 
 import type { ImageAsset } from "@/lib/cms";
 import { lightTheme } from "@/styles/theme";
 
-import { About, type AboutProps } from "./About";
+import { About, aboutTiltTransform, tiltFromPointer, type AboutProps } from "./About";
 
 const images: AboutProps["images"] = [
   {
@@ -34,16 +34,44 @@ function renderAbout(props: { images?: AboutProps["images"] } = {}) {
   );
 }
 
-describe("About", () => {
-  beforeEach(() => {
-    vi.stubGlobal("innerWidth", 1000);
-    vi.stubGlobal("innerHeight", 1000);
+function mockSectionRect(element: HTMLElement) {
+  vi.spyOn(element, "getBoundingClientRect").mockReturnValue({
+    left: 100,
+    top: 100,
+    width: 400,
+    height: 200,
+    right: 500,
+    bottom: 300,
+    x: 100,
+    y: 100,
+    toJSON() {
+      return {};
+    },
   });
+}
 
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+describe("tiltFromPointer", () => {
+  const rect = { left: 100, top: 100, width: 400, height: 200 };
+
+  it("is centered at zero and reaches the corners", () => {
+    expect(tiltFromPointer(300, 200, rect)).toEqual({ x: 0, y: 0 });
+    expect(tiltFromPointer(100, 100, rect)).toEqual({ x: -1, y: -1 });
+    expect(tiltFromPointer(500, 300, rect)).toEqual({ x: 1, y: 1 });
   });
+});
+
+describe("aboutTiltTransform", () => {
+  it("is flat at rest and tips the hovered corner backward", () => {
+    expect(aboutTiltTransform({ x: 0, y: 0 })).toBe(
+      "perspective(900px) rotateX(0deg) rotateY(0deg)",
+    );
+    expect(aboutTiltTransform({ x: -1, y: -1 })).toBe(
+      "perspective(900px) rotateX(14deg) rotateY(-14deg)",
+    );
+  });
+});
+
+describe("About", () => {
 
   it("renders the four about copy blocks", () => {
     renderAbout();
@@ -83,14 +111,12 @@ describe("About", () => {
     );
   });
 
-  it("seeds the wrapper 3d transform from the about-nav screen ratio", () => {
+  it("starts with zero rotation", () => {
     const { container } = renderAbout();
-    const wrapper = container.firstElementChild as HTMLElement;
+    const wrapper = container.querySelector("[lang='en']") as HTMLElement;
 
-    // 1000 * 0.547 = 547, 1000 * 0.074 = 74
-    // rotate = 547 * -0.01 + 74 * -0.01 = -6.21
     expect(wrapper).toHaveStyle({
-      transform: "rotate3d(547, 74, 1, -6.21deg)",
+      transform: "perspective(900px) rotateX(0deg) rotateY(0deg)",
     });
   });
 
@@ -119,22 +145,79 @@ describe("About", () => {
     );
   });
 
-  it("updates the wrapper transform on throttled mousemove", () => {
-    vi.useFakeTimers();
+  it("tilts from the pointer position inside the about section", () => {
     const { container } = renderAbout();
-    const wrapper = container.firstElementChild as HTMLElement;
+    const wrapper = container.querySelector("[lang='en']") as HTMLElement;
+    const hitArea = wrapper.parentElement as HTMLElement;
+    mockSectionRect(hitArea);
 
     act(() => {
-      window.dispatchEvent(
-        new MouseEvent("mousemove", { clientX: 200, clientY: 100 }),
-      );
+      fireEvent.pointerMove(hitArea, { clientX: 100, clientY: 100 });
     });
 
     expect(wrapper).toHaveStyle({
-      transform: "rotate3d(200, 100, 1, -3deg)",
+      transform: "perspective(900px) rotateX(14deg) rotateY(-14deg)",
     });
 
-    vi.useRealTimers();
+    act(() => {
+      fireEvent.pointerMove(hitArea, { clientX: 300, clientY: 200 });
+    });
+
+    expect(wrapper).toHaveStyle({
+      transform: "perspective(900px) rotateX(0deg) rotateY(0deg)",
+    });
+  });
+
+  it("returns to zero rotation when the pointer leaves the about section", () => {
+    const { container } = renderAbout();
+    const wrapper = container.querySelector("[lang='en']") as HTMLElement;
+    const hitArea = wrapper.parentElement as HTMLElement;
+    mockSectionRect(hitArea);
+
+    act(() => {
+      fireEvent.pointerMove(hitArea, { clientX: 100, clientY: 100 });
+    });
+    act(() => {
+      fireEvent.pointerLeave(hitArea);
+    });
+
+    expect(wrapper).toHaveStyle({
+      transform: "perspective(900px) rotateX(0deg) rotateY(0deg)",
+    });
+  });
+
+  it("keeps the current tilt when the section renders again", () => {
+    const { container, rerender } = renderAbout();
+    const wrapper = container.querySelector("[lang='en']") as HTMLElement;
+    const hitArea = wrapper.parentElement as HTMLElement;
+    mockSectionRect(hitArea);
+
+    act(() => {
+      fireEvent.pointerMove(hitArea, { clientX: 100, clientY: 100 });
+    });
+
+    rerender(
+      <ThemeProvider theme={lightTheme}>
+        <About images={images} />
+      </ThemeProvider>,
+    );
+
+    expect(wrapper).toHaveStyle({
+      transform: "perspective(900px) rotateX(14deg) rotateY(-14deg)",
+    });
+  });
+
+  it("ignores pointer movement outside the about section", () => {
+    const { container } = renderAbout();
+    const wrapper = container.querySelector("[lang='en']") as HTMLElement;
+
+    act(() => {
+      fireEvent.pointerMove(window, { clientX: 10, clientY: 10 });
+    });
+
+    expect(wrapper).toHaveStyle({
+      transform: "perspective(900px) rotateX(0deg) rotateY(0deg)",
+    });
   });
 
   it("requires src on each of the four ImageAsset images", () => {

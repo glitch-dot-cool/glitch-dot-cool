@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useRef, type PointerEvent } from "react";
 import styled from "styled-components";
 
 import { CmsImage } from "@/components/CmsImage/CmsImage";
@@ -13,158 +13,171 @@ export type AboutProps = {
   images: readonly [ImageAsset, ImageAsset, ImageAsset, ImageAsset];
 };
 
-// Same seed on the server and the first client render. Window size is applied
-// after hydration so the about-nav screen ratio can still avoid a jump from 0,0.
-const INITIAL_COORDS: HoverLinkCoords = {
-  x: 1050,
-  y: 70,
-};
+const REST_TILT: HoverLinkCoords = { x: 0, y: 0 };
+const REST_COORDS: HoverLinkCoords = { x: 0, y: 0 };
+const MAX_TILT_DEG = 14;
+const LAYER_DEPTH = 40;
 
-const ABOUT_NAV_X_RATIO = 0.547;
-const ABOUT_NAV_Y_RATIO = 0.074;
+function clampUnit(value: number): number {
+  return Math.min(1, Math.max(-1, value));
+}
 
-const useIsomorphicLayoutEffect =
-  typeof window === "undefined" ? useEffect : useLayoutEffect;
+/** Normalized pointer offset from the section center, each axis in [-1, 1]. */
+export function tiltFromPointer(
+  clientX: number,
+  clientY: number,
+  rect: Pick<DOMRect, "left" | "top" | "width" | "height">,
+): HoverLinkCoords {
+  if (rect.width === 0 || rect.height === 0) {
+    return REST_TILT;
+  }
 
-function coordsForViewport(width: number, height: number): HoverLinkCoords {
   return {
-    x: width * ABOUT_NAV_X_RATIO,
-    y: height * ABOUT_NAV_Y_RATIO,
+    x: clampUnit(((clientX - rect.left) / rect.width) * 2 - 1),
+    y: clampUnit(((clientY - rect.top) / rect.height) * 2 - 1),
   };
 }
 
-const throttle = <T extends unknown[]>(
-  callback: (...args: T) => void,
-  interval: number,
-) => {
-  let enableCall = true;
+/**
+ * Tilt so the corner under the pointer recedes from the camera.
+ */
+export function aboutTiltTransform(tilt: HoverLinkCoords): string {
+  const rotateX = tilt.y * -MAX_TILT_DEG;
+  const rotateY = tilt.x * MAX_TILT_DEG;
+  return `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+}
 
-  return (...args: T) => {
-    if (!enableCall) return;
-
-    enableCall = false;
-    callback(...args);
-    setTimeout(() => {
-      enableCall = true;
-    }, interval);
-  };
-};
+const REST_TRANSFORM = aboutTiltTransform(REST_TILT);
 
 export const About = ({ images }: AboutProps) => {
-  const [coords, setCoords] = useState<HoverLinkCoords>(INITIAL_COORDS);
+  const hitAreaRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const applyTilt = (tilt: HoverLinkCoords) => {
+    if (cardRef.current) {
+      cardRef.current.style.transform = aboutTiltTransform(tilt);
+    }
+  };
 
-  useIsomorphicLayoutEffect(() => {
-    setCoords(coordsForViewport(window.innerWidth, window.innerHeight));
-  }, []);
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const rect = hitAreaRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    applyTilt(tiltFromPointer(event.clientX, event.clientY, rect));
+  };
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const handleMouseMove = ({ clientX, clientY }: MouseEvent) => {
-      setCoords({ x: clientX, y: clientY });
-    };
-
-    const throttledMouseMove = throttle(handleMouseMove, 12);
-    window.addEventListener("mousemove", throttledMouseMove);
-
-    return () => {
-      window.removeEventListener("mousemove", throttledMouseMove);
-    };
-  }, []);
+  const handlePointerLeave = () => {
+    applyTilt(REST_TILT);
+  };
 
   return (
-    <Wrapper
-      lang="en"
-      style={{
-        transform: `rotate3d(${coords.x}, ${coords.y}, 1, ${
-          coords.x * -0.01 + coords.y * -0.01
-        }deg)`,
-      }}
+    <HitArea
+      ref={hitAreaRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
     >
-      <Grid>
-        <HoverLink coords={coords} sectionID="members">
-          <p>
-            <GlitchDotCool>glitch[dot]cool</GlitchDotCool> is a collective of
-            producers, sound designers, programmers, and visual artists orbiting
-            the glitch aesthetic, founded in 2019.
-          </p>
-        </HoverLink>
+      <Wrapper ref={cardRef} lang="en" style={{ transform: REST_TRANSFORM }}>
+        <Grid>
+          <HoverLink
+            coords={REST_COORDS}
+            depth={LAYER_DEPTH}
+            sectionID="members"
+          >
+            <p>
+              <GlitchDotCool>glitch[dot]cool</GlitchDotCool> is a collective of
+              producers, sound designers, programmers, and visual artists
+              orbiting the glitch aesthetic, founded in 2019.
+            </p>
+          </HoverLink>
 
-        <Img
-          src={images[0].src}
-          alt={images[0].alt}
-          width={images[0].width ?? 800}
-          height={images[0].height ?? 600}
-          sizes="(max-width: 1000px) 50vw, 25vw"
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            transform: `translateZ(${coords.x / 20}px)`,
-          }}
-        />
-        <Img
-          src={images[1].src}
-          alt={images[1].alt}
-          width={images[1].width ?? 800}
-          height={images[1].height ?? 600}
-          sizes="(max-width: 1000px) 50vw, 25vw"
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            transform: `translateZ(${coords.x / 20}px)`,
-          }}
-        />
-        <HoverLink coords={coords} sectionID="publishing">
-          <p>
-            we are a collectively operated publishing platform, releasing sample
-            packs, albums, and educational content.
-          </p>
-        </HoverLink>
-        <HoverLink coords={coords} sectionID="home">
-          <p>
-            we seek to promote and encourage the development of burgeoning
-            fields at the intersection of technology and the arts.
-          </p>
-        </HoverLink>
-        <Img
-          src={images[2].src}
-          alt={images[2].alt}
-          width={images[2].width ?? 800}
-          height={images[2].height ?? 600}
-          sizes="(max-width: 1000px) 50vw, 25vw"
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            transform: `translateZ(${coords.x / 20}px)`,
-          }}
-        />
-        <Img
-          src={images[3].src}
-          alt={images[3].alt}
-          width={images[3].width ?? 800}
-          height={images[3].height ?? 600}
-          sizes="(max-width: 1000px) 50vw, 25vw"
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            transform: `translateZ(${coords.x / 20}px)`,
-          }}
-        />
-        <HoverLink coords={coords} sectionID="discord">
-          <p>
-            we also run a large discord server with an active community of
-            audiovisual creatives and a focus on education, collaboration, and
-            camaraderie.
-          </p>
-        </HoverLink>
-      </Grid>
-    </Wrapper>
+          <Img
+            src={images[0].src}
+            alt={images[0].alt}
+            width={images[0].width ?? 800}
+            height={images[0].height ?? 600}
+            sizes="(max-width: 1000px) 50vw, 25vw"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              transform: `translateZ(${LAYER_DEPTH}px)`,
+            }}
+          />
+          <Img
+            src={images[1].src}
+            alt={images[1].alt}
+            width={images[1].width ?? 800}
+            height={images[1].height ?? 600}
+            sizes="(max-width: 1000px) 50vw, 25vw"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              transform: `translateZ(${LAYER_DEPTH}px)`,
+            }}
+          />
+          <HoverLink
+            coords={REST_COORDS}
+            depth={LAYER_DEPTH}
+            sectionID="publishing"
+          >
+            <p>
+              we are a collectively operated publishing platform, releasing
+              sample packs, albums, and educational content.
+            </p>
+          </HoverLink>
+          <HoverLink coords={REST_COORDS} depth={LAYER_DEPTH} sectionID="home">
+            <p>
+              we seek to promote and encourage the development of burgeoning
+              fields at the intersection of technology and the arts.
+            </p>
+          </HoverLink>
+          <Img
+            src={images[2].src}
+            alt={images[2].alt}
+            width={images[2].width ?? 800}
+            height={images[2].height ?? 600}
+            sizes="(max-width: 1000px) 50vw, 25vw"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              transform: `translateZ(${LAYER_DEPTH}px)`,
+            }}
+          />
+          <Img
+            src={images[3].src}
+            alt={images[3].alt}
+            width={images[3].width ?? 800}
+            height={images[3].height ?? 600}
+            sizes="(max-width: 1000px) 50vw, 25vw"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              transform: `translateZ(${LAYER_DEPTH}px)`,
+            }}
+          />
+          <HoverLink
+            coords={REST_COORDS}
+            depth={LAYER_DEPTH}
+            sectionID="discord"
+          >
+            <p>
+              we also run a large discord server with an active community of
+              audiovisual creatives and a focus on education, collaboration, and
+              camaraderie.
+            </p>
+          </HoverLink>
+        </Grid>
+      </Wrapper>
+    </HitArea>
   );
 };
+
+const HitArea = styled.div`
+  @media (min-width: 1000px) {
+    margin-top: 8rem;
+  }
+`;
 
 const Wrapper = styled.div`
   padding: 4rem;
@@ -173,9 +186,9 @@ const Wrapper = styled.div`
   hyphens: auto;
   color: ${(props) => props.theme.colors.scale_1};
   transform-style: preserve-3d;
-  box-shadow:
-    inset 0px 0px 20px ${({ theme }) => theme.colors.box_shadow},
-    0px 0px 10px ${({ theme }) => theme.colors.box_shadow};
+  transform-origin: center center;
+  transition: transform 120ms ease-out;
+  box-shadow: 0px 0px 10px ${({ theme }) => theme.colors.box_shadow};
 
   p,
   strong {
@@ -186,10 +199,6 @@ const Wrapper = styled.div`
   strong {
     filter: ${({ theme }) =>
       `drop-shadow(0px 0px 3px ${theme.colors.scale_0})`};
-  }
-
-  @media (min-width: 1000px) {
-    margin-top: 8rem;
   }
 
   @media (max-width: 400px) {

@@ -23,6 +23,7 @@ export type HoverLinkProps = {
   children: ReactNode;
   coords: HoverLinkCoords;
   sectionID: HoverLinkSectionId;
+  depth?: number;
 };
 
 function setLinks(sectionID: HoverLinkSectionId) {
@@ -43,9 +44,14 @@ function setLinks(sectionID: HoverLinkSectionId) {
   }
 }
 
-export const HoverLink = ({ children, coords, sectionID }: HoverLinkProps) => {
+export const HoverLink = ({
+  children,
+  coords,
+  sectionID,
+  depth,
+}: HoverLinkProps) => {
   return (
-    <Container style={{ transform: `translateZ(${coords.x / 20}px)` }}>
+    <Container style={{ transform: `translateZ(${depth ?? coords.x / 20}px)` }}>
       {children}
       <HoverArea>{setLinks(sectionID)}</HoverArea>
     </Container>
