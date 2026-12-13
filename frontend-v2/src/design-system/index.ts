@@ -12,13 +12,18 @@ export { Avatar } from "./Avatar/Avatar";
 export { Tag } from "./Tag/Tag";
 export { Button } from "./Button/Button";
 export { PostRowCard } from "./PostRowCard/PostRowCard";
-export type { PostRowCardPost, PostRowCardProps } from "./PostRowCard/PostRowCard";
+export type {
+  PostRowCardPost,
+  PostRowCardProps,
+} from "./PostRowCard/PostRowCard";
 export { PostCard } from "./PostCard/PostCard";
 export type { PostCardPost, PostCardProps } from "./PostCard/PostCard";
 export { ReleaseCard } from "./ReleaseCard/ReleaseCard";
-export type { ReleaseCardPost, ReleaseCardProps } from "./ReleaseCard/ReleaseCard";
+export type {
+  ReleaseCardPost,
+  ReleaseCardProps,
+} from "./ReleaseCard/ReleaseCard";
 export { Pill } from "./Pill/Pill";
-export { RecencyIndicator } from "./RecencyIndicator/RecencyIndicator";
 export {
   flicker,
   shifter,
