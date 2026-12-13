@@ -6,16 +6,16 @@ export const ABOUT_IMAGES = [
     alt: "about collage — claude",
   },
   {
-    src: "/about/aboutpage_oddlogic.jpg",
-    alt: "about collage — oddlogic",
-  },
-  {
     src: "/about/aboutpage_oddlogic_claude.png",
     alt: "about collage — oddlogic claude",
   },
   {
     src: "/about/aboutpage_vaeprism.png",
     alt: "about collage — vaeprism",
+  },
+  {
+    src: "/about/aboutpage_oddlogic.jpg",
+    alt: "about collage — oddlogic",
   },
 ] as const satisfies readonly [ImageAsset, ImageAsset, ImageAsset, ImageAsset];
 
