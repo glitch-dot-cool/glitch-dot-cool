@@ -10,6 +10,7 @@
   "options": {
     "draftAndPublish": true
   },
+  "pluginOptions": {},
   "attributes": {
     "author_name": {
       "type": "string",
@@ -26,7 +27,9 @@
       "type": "media",
       "multiple": true,
       "required": true,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "posts": {
       "type": "relation",
@@ -42,13 +45,13 @@
     },
     "link": {
       "type": "component",
-      "repeatable": true,
-      "component": "links.links"
+      "component": "links.links",
+      "repeatable": true
     },
     "gallery": {
       "type": "component",
-      "repeatable": true,
-      "component": "gallery.gallery-item"
+      "component": "gallery.gallery-item",
+      "repeatable": true
     }
   }
 }

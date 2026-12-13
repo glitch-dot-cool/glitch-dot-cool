@@ -10,11 +10,12 @@
   "options": {
     "draftAndPublish": true
   },
+  "pluginOptions": {},
   "attributes": {
     "title": {
       "type": "string",
-      "required": true,
-      "maxLength": 60
+      "maxLength": 60,
+      "required": true
     },
     "published_date": {
       "type": "datetime",
@@ -32,7 +33,9 @@
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "skip_frontpage": {
       "type": "boolean",
@@ -42,6 +45,7 @@
       "type": "relation",
       "relation": "manyToMany",
       "target": "api::author.author",
+      "required": true,
       "inversedBy": "posts"
     },
     "tags": {
@@ -52,19 +56,24 @@
     },
     "links": {
       "type": "component",
-      "repeatable": true,
-      "component": "links.links"
+      "component": "links.links",
+      "repeatable": true
     },
     "type": {
       "type": "enumeration",
-      "enum": ["blog", "project", "release", "community"],
+      "required": true,
       "default": "blog",
-      "required": true
+      "enum": [
+        "blog",
+        "project",
+        "release",
+        "community"
+      ]
     },
     "SEO": {
       "type": "component",
-      "repeatable": false,
-      "component": "seo.seo"
+      "component": "seo.seo",
+      "repeatable": false
     }
   }
 }
