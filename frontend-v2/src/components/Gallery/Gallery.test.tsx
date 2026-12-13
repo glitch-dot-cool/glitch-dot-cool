@@ -56,6 +56,29 @@ describe("Gallery", () => {
     );
   });
 
+  it("marks the first row of tiles as LCP", () => {
+    const { container } = renderGallery({
+      gallery: [
+        ...gallery,
+        {
+          id: "gallery-3",
+          title: "Third",
+          image: { src: "https://example.com/third.jpg", alt: "Third" },
+        },
+        {
+          id: "gallery-4",
+          title: "Fourth",
+          image: { src: "https://example.com/fourth.jpg", alt: "Fourth" },
+        },
+      ],
+    });
+    const imgs = container.querySelectorAll("img");
+    expect(imgs[0]).toHaveAttribute("fetchpriority", "high");
+    expect(imgs[1]).toHaveAttribute("fetchpriority", "high");
+    expect(imgs[2]).toHaveAttribute("fetchpriority", "high");
+    expect(imgs[3]).not.toHaveAttribute("fetchpriority");
+  });
+
   it("renders nothing when gallery is empty", () => {
     renderGallery({ gallery: [] });
 

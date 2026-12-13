@@ -29,6 +29,7 @@ export type PostCardProps = {
   lift?: boolean;
   zoom?: boolean;
   shrink?: boolean;
+  preload?: boolean;
 };
 
 function setUrl(post: PostCardPost): string {
@@ -58,6 +59,7 @@ export const PostCard = ({
   lift = true,
   zoom = true,
   shrink = true,
+  preload = false,
 }: PostCardProps) => {
   const theme = useContext(ThemeContext);
   const url = setUrl(post);
@@ -74,7 +76,7 @@ export const PostCard = ({
             fill
             sizes="(max-width: 1100px) 95vw, 40rem"
             style={{ objectFit: "cover" }}
-            priority={false}
+            preload={preload}
           />
         </Cover>
         <TextContainer $type={type}>

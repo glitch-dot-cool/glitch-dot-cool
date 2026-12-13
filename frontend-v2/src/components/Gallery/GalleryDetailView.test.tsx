@@ -39,9 +39,8 @@ describe("GalleryDetailView", () => {
       "href",
       `/zorg/gallery/${slugify(next.title)}`,
     );
-    expect(screen.getByAltText("Static Bloom")).toHaveAttribute(
-      "src",
-      "/fixtures/gallery/static-bloom.jpg",
-    );
+    const hero = screen.getByAltText("Static Bloom");
+    expect(hero).toHaveAttribute("src", "/fixtures/gallery/static-bloom.jpg");
+    expect(hero).toHaveAttribute("fetchpriority", "high");
   });
 });

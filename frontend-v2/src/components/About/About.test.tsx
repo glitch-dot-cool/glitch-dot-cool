@@ -109,6 +109,10 @@ describe("About", () => {
       "src",
       "https://example.com/borg-about-4.jpg",
     );
+    expect(imgs[0]).toHaveAttribute("fetchpriority", "high");
+    expect(imgs[1]).toHaveAttribute("fetchpriority", "high");
+    expect(imgs[2]).not.toHaveAttribute("fetchpriority");
+    expect(imgs[3]).not.toHaveAttribute("fetchpriority");
   });
 
   it("starts with zero rotation", () => {

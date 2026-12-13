@@ -15,9 +15,14 @@ export type GalleryItemData = {
 export type GalleryItemProps = {
   img: GalleryItemData;
   author: string;
+  preload?: boolean;
 };
 
-export const GalleryItem = ({ img, author }: GalleryItemProps) => {
+export const GalleryItem = ({
+  img,
+  author,
+  preload = false,
+}: GalleryItemProps) => {
   return (
     <ItemLink to={`/${slugify(author)}/gallery/${slugify(img.title)}`}>
       <ThumbnailContainer>
@@ -27,6 +32,7 @@ export const GalleryItem = ({ img, author }: GalleryItemProps) => {
           fill
           sizes="(max-width: 500px) 100vw, (max-width: 700px) 50vw, 33vw"
           style={{ objectFit: "cover" }}
+          preload={preload}
         />
       </ThumbnailContainer>
     </ItemLink>

@@ -20,6 +20,22 @@ describe("CmsImage", () => {
     );
   });
 
+  it("forwards preload to next/image", () => {
+    render(
+      <CmsImage
+        src="https://example.com/photo.jpg"
+        alt="hero"
+        width={800}
+        height={600}
+        preload
+      />,
+    );
+
+    const img = screen.getByRole("img", { name: "hero" });
+    expect(img).toHaveAttribute("loading", "eager");
+    expect(img).toHaveAttribute("fetchpriority", "high");
+  });
+
   it("supports fill mode without width/height attributes", () => {
     const { container } = render(
       <div style={{ position: "relative", width: 100, height: 100 }}>

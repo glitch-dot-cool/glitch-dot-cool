@@ -123,6 +123,13 @@ describe("PostCard", () => {
     expect(screen.getByText("blorg")).toBeInTheDocument();
   });
 
+  it("marks the cover as LCP when preload is set", () => {
+    const { container } = renderPostCard({ preload: true });
+    const img = container.querySelector("img");
+    expect(img).toHaveAttribute("loading", "eager");
+    expect(img).toHaveAttribute("fetchpriority", "high");
+  });
+
   it("accepts projects-page props (type, padding, zoom, shrink)", () => {
     const { container } = renderPostCard({
       post: makePost({ type: POST_TYPE.project, title: "Grid Item" }),

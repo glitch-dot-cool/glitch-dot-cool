@@ -21,8 +21,13 @@ export type GalleryProps = {
 export const Gallery = ({ gallery, author }: GalleryProps) => {
   return (
     <GalleryContainer>
-      {gallery.map((item) => (
-        <GalleryItem key={item.id} img={item} author={author} />
+      {gallery.map((item, index) => (
+        <GalleryItem
+          key={item.id}
+          img={item}
+          author={author}
+          preload={index < 3}
+        />
       ))}
     </GalleryContainer>
   );

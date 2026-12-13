@@ -49,6 +49,18 @@ describe("ReleaseCard", () => {
     expect(container.querySelector("a a")).not.toBeInTheDocument();
   });
 
+  it("marks the cover as LCP when preload is set", () => {
+    const { container } = render(
+      <ThemeProvider theme={lightTheme}>
+        <ReleaseCard post={post} type={POST_TYPE.release} preload />
+      </ThemeProvider>,
+    );
+
+    const img = container.querySelector("img");
+    expect(img).toHaveAttribute("loading", "eager");
+    expect(img).toHaveAttribute("fetchpriority", "high");
+  });
+
   it("uses micro avatars when there are more than two authors", () => {
     const multiAuthorPost: ReleaseCardPost = {
       ...post,

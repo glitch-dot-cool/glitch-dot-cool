@@ -33,6 +33,7 @@ export const GalleryDetailView = ({
         height={image.height ?? 1200}
         sizes="(max-width: 960px) 100vw, 60vw"
         style={{ width: "100%", height: "auto" }}
+        preload
       />
     ) : null;
 

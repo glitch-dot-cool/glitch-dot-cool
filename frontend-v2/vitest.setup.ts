@@ -13,7 +13,7 @@ vi.mock("next/image", () => ({
     alt,
     fill: _fill,
     sizes: _sizes,
-    priority: _priority,
+    preload,
     quality: _quality,
     placeholder: _placeholder,
     blurDataURL: _blur,
@@ -23,6 +23,13 @@ vi.mock("next/image", () => ({
     src: string;
     alt: string;
     fill?: boolean;
+    preload?: boolean;
     [key: string]: unknown;
-  }) => createElement("img", { src, alt, ...imgProps }),
+  }) =>
+    createElement("img", {
+      src,
+      alt,
+      ...(preload ? { loading: "eager", fetchPriority: "high" } : {}),
+      ...imgProps,
+    }),
 }));

@@ -30,7 +30,7 @@ export const ReleasesIndex = ({ posts }: ReleasesIndexProps) => {
     <>
       <Title>releases</Title>
       <PostsContainer $releaseCount={safeReleases.length}>
-        {safeReleases.map((release) => (
+        {safeReleases.map((release, releaseIndex) => (
           <ReleaseCard
             key={release.id}
             post={{
@@ -44,6 +44,7 @@ export const ReleasesIndex = ({ posts }: ReleasesIndexProps) => {
             }}
             type={POST_TYPE.release}
             zoom={false}
+            preload={releaseIndex === 0}
           />
         ))}
       </PostsContainer>

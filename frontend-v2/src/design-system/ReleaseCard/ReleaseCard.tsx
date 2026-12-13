@@ -25,9 +25,14 @@ export type ReleaseCardProps = {
   post: ReleaseCardPost;
   type: typeof POST_TYPE.release;
   zoom?: boolean;
+  preload?: boolean;
 };
 
-export const ReleaseCard = ({ post, zoom = true }: ReleaseCardProps) => {
+export const ReleaseCard = ({
+  post,
+  zoom = true,
+  preload = false,
+}: ReleaseCardProps) => {
   const theme = useContext(ThemeContext);
   const url = `/releases/${slugify(post.title)}`;
 
@@ -42,6 +47,7 @@ export const ReleaseCard = ({ post, zoom = true }: ReleaseCardProps) => {
             fill
             sizes="(max-width: 1100px) 95vw, 40rem"
             style={{ objectFit: "cover" }}
+            preload={preload}
           />
         </Cover>
         <TextContainer>
@@ -119,7 +125,9 @@ const CardBox = styled(LinkBox)<{ $zoom: boolean }>`
 
     ${TextContainer} {
       transform: ${({ $zoom }) =>
-        $zoom === true ? "translate(0, -50%) scale(1.05)" : "translate(0, -50%)"};
+        $zoom === true
+          ? "translate(0, -50%) scale(1.05)"
+          : "translate(0, -50%)"};
     }
   }
 

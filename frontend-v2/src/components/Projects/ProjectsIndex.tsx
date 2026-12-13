@@ -18,7 +18,7 @@ export const ProjectsIndex = ({ posts }: ProjectsIndexProps) => {
       <PostsContainer>
         {posts
           .filter((post) => post.thumbnail)
-          .map((post) => (
+          .map((post, index) => (
             <PostCard
               key={post.id}
               post={{
@@ -31,6 +31,7 @@ export const ProjectsIndex = ({ posts }: ProjectsIndexProps) => {
               padding="0"
               zoom={false}
               shrink={false}
+              preload={index === 0}
             />
           ))}
       </PostsContainer>

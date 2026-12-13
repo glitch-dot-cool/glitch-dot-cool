@@ -100,6 +100,7 @@ export const About = ({ images }: AboutProps) => {
               objectFit: "cover",
               transform: `translateZ(${LAYER_DEPTH}px)`,
             }}
+            preload
           />
           <Img
             src={images[1].src}
@@ -113,6 +114,7 @@ export const About = ({ images }: AboutProps) => {
               objectFit: "cover",
               transform: `translateZ(${LAYER_DEPTH}px)`,
             }}
+            preload
           />
           <HoverLink
             coords={REST_COORDS}

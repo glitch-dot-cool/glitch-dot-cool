@@ -36,6 +36,19 @@ describe("GalleryItem", () => {
     );
   });
 
+  it("marks the image as LCP when preload is set", () => {
+    const { container } = render(
+      <ThemeProvider theme={lightTheme}>
+        <GalleryItem img={img} author="zorg" preload />
+      </ThemeProvider>,
+    );
+
+    expect(container.querySelector("img")).toHaveAttribute(
+      "fetchpriority",
+      "high",
+    );
+  });
+
   it("renders the required image with title alt", () => {
     const { container } = renderItem();
 

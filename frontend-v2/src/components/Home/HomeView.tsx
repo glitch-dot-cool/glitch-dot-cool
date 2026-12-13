@@ -23,7 +23,7 @@ export const HomeView = ({
     <PostsContainer>
       <Projects>projects &amp; releases</Projects>
       <Carousel>
-        {carouselPosts.map((post) => (
+        {carouselPosts.map((post, index) => (
           <PostCard
             key={post.id}
             post={{
@@ -33,6 +33,7 @@ export const HomeView = ({
               thumbnail: post.thumbnail!,
             }}
             lift={false}
+            preload={index < 2}
           />
         ))}
       </Carousel>
